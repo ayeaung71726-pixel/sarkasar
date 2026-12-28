@@ -20,7 +20,7 @@ button{width:100%;padding:12px;background:#EF476F;color:#fff;border:none;border-
 <img id="lg" class="logo"><h1>SarKaSar စာကစား</h1><p id="msg">စစ်ဆေးနေပါသည်...</p>
 <div id="frm" style="display:none">
 <div id="su"><input id="nm" placeholder="ကျောင်းသားအမည်"><input id="gr" list="g-list" placeholder="အတန်း (ဥပမာ - Grade 1)"><datalist id="g-list"><option value="Grade 1"><option value="Grade 2"><option value="Grade 3"><option value="Grade 4"><option value="Grade 5"></datalist></div>
-<input type="email" id="em" placeholder="Gmail အစစ် လိပ်စာ"><input type="password" id="pw" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
+<input type="email" id="em" placeholder="Email လိပ်စာ"><input type="password" id="pw" placeholder="Password (အနည်းဆုံး ၆ လုံး)">
 <button id="sb" onclick="go()">အကောင့်ဝင်မည် (Login)</button>
 <button type="button" class="f-btn" id="fb" onclick="rst()">🔑 Password မေ့နေပါသလား?</button>
 <button type="button" class="t-btn" id="tt" onclick="tg()">အကောင့်မရှိသေးပါက အသစ်ဖွင့်ရန် (Sign Up)</button>
@@ -39,19 +39,18 @@ async function chkUser(u){
 const ref=db.collection("users").doc(u.uid),d=await ref.get();
 if(!d.exists){await auth.signOut();location.reload();return;}
 const data=d.data();if(data.role==="admin"){location.href="admin.html";return;}
-if(!u.emailVerified){await u.sendEmailVerification();alert("⚠️ Gmail အတည်ပြုရန် လိုအပ်ပါသည်။ သင့် Gmail ("+u.email+") ထဲသို့ ပို့ထားသော Link ကို အရင်နှိပ်ပြီးမှ ပြန်ဝင်ပါ။ (Inbox သို့မဟုတ် Spam တွင် စစ်ဆေးပါ)");await auth.signOut();location.reload();return;}
 let devs=data.devices||[];
 if(!devs.includes(devId)){if(devs.length>=1){alert("⚠️ ဤအကောင့်ကို Device (၁) လုံးတွင်သာ အသုံးပြုခွင့် ရှိပါသည်။ ဖုန်းအသစ်ပြောင်းပါက ဆရာမထံ Reset Device တောင်းပါ။");await auth.signOut();location.reload();return;}devs.push(devId);await ref.update({devices:devs});}
 location.href="dashboard.html";
 }
 async function go(){
 if(!auth)return alert("ခဏစောင့်ပါ...");const e=em.value.trim(),p=pw.value;
-try{if(isUp){const n=nm.value.trim(),g=gr.value.trim();if(!n||!g)return alert("အမည်နှင့် အတန်း ထည့်ပါ");if(!e.toLowerCase().endsWith("@gmail.com"))return alert("ကျေးဇူးပြု၍ Gmail အစစ် (@gmail.com) ဖြင့်သာ ဖွင့်ပါ");const r=await auth.createUserWithEmailAndPassword(e,p);await db.collection("users").doc(r.user.uid).set({name:n,email:e,grade:g,role:"student",status:"pending",playedIds:[],devices:[devId]});await r.user.sendEmailVerification();alert("✅ အကောင့်ဖွင့်ပြီးပါပြီ။ သင့် Gmail ("+e+") ထဲသို့ ပို့လိုက်သော အတည်ပြု Link ကို အရင်နှိပ်ပြီးမှ Login ပြန်ဝင်ပါ။");await auth.signOut();location.reload();}
+try{if(isUp){const n=nm.value.trim(),g=gr.value.trim();if(!n||!g)return alert("အမည်နှင့် အတန်း ထည့်ပါ");if(!e.toLowerCase().endsWith("@gmail.com"))return alert("ကျေးဇူးပြု၍ @gmail.com လိပ်စာဖြင့်သာ အကောင့်ဖွင့်ပါ");const r=await auth.createUserWithEmailAndPassword(e,p);await db.collection("users").doc(r.user.uid).set({name:n,email:e,grade:g,role:"student",status:"pending",playedIds:[],devices:[devId]});alert("အောင်မြင်ပါသည်။ ဆရာမထံမှ ခွင့်ပြုချက် စောင့်ပေးပါ။");location.href="dashboard.html";}
 else{const r=await auth.signInWithEmailAndPassword(e,p);await chkUser(r.user);}}catch(err){alert("အမှား: "+err.message);}
 }
 async function rst(){
 if(!auth)return alert("ခဏစောင့်ပါ...");const e=em.value.trim();
-if(!e)return alert("Password ပြန်ယူရန် Gmail လိပ်စာ အရင်ရိုက်ထည့်ပါ");
+if(!e)return alert("Password ပြန်ယူရန် Email လိပ်စာ အရင်ရိုက်ထည့်ပါ");
 try{await auth.sendPasswordResetEmail(e);alert("Password ပြောင်းရန် Link ကို "+e+" ထဲသို့ ပို့ပေးလိုက်ပါပြီ။ (Gmail ထဲရှိ Inbox သို့မဟုတ် Spam တွင် စစ်ဆေးပါ)");}
 catch(err){alert("အမှား: "+err.message);}
 }
