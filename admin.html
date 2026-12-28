@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SarKaSar စာကစား - Admin</title><link rel="manifest" href="manifest.json">
+<style>
+body{font-family:'Pyidaungsu',sans-serif;background:#FFFDF7;margin:0}
+header{background:#118AB2;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.hl{display:flex;align-items:center;gap:8px}.nlg{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFD166;background:#fff}
+.hbtns{display:flex;gap:6px}.pvb{background:#FFD166;color:#1E293B;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+.ob{background:#EF476F;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+.wrap{max-width:950px;margin:18px auto;padding:0 14px}.box{background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.07);margin-bottom:20px}
+h2{color:#118AB2;margin:0 0 10px;font-size:18px}label{display:block;font-weight:bold;color:#334155;margin-top:9px;font-size:14px}
+input{width:100%;padding:10px;margin:4px 0 8px;border:2px solid #e2e8f0;border-radius:10px;box-sizing:border-box;font-size:15px}
+.hi{border-color:#F59E0B;background:#FFFBEB}.row{display:flex;gap:10px;margin-top:10px}
+.ab{flex:1;background:#06D6A0;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}.cb{background:#94A3B8;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;display:none}
+.prev-img{width:110px;height:75px;object-fit:cover;border-radius:10px;border:2px solid #CBD5E1;display:none;margin-top:5px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tb{background:#E0F2FE;color:#0369A1;border:none;padding:7px 13px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}.tb.on{background:#118AB2;color:#fff}
+.ctb{background:#FEF3C7;color:#92400E;border:none;padding:7px 13px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}.ctb.on{background:#F59E0B;color:#fff}
+.li{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;flex-wrap:wrap;gap:8px}
+.ap{background:#06D6A0;border:none;padding:6px 11px;border-radius:6px;font-weight:bold}.ed{background:#FFD166;border:none;padding:6px 11px;border-radius:6px;font-weight:bold}.rm{background:#EF476F;color:#fff;border:none;padding:6px 11px;border-radius:6px;font-weight:bold}
+.bdg{padding:3px 7px;border-radius:6px;font-size:11px;font-weight:bold;margin-right:4px}
+.lm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.6);z-index:999;justify-content:center;align-items:center}
+.lb{background:#fff;padding:24px;border-radius:22px;width:280px;text-align:center;border-top:6px solid #FF6B8B}.lbtns{display:flex;gap:10px;margin-top:16px}
+.yb{flex:1;background:#EF476F;color:#fff;border:none;padding:10px;border-radius:11px;font-weight:bold}.nb{flex:1;background:#E2E8F0;border:none;padding:10px;border-radius:11px;font-weight:bold}
+.toast{display:none;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;z-index:10001}
+</style>
+</head>
+<body>
+<header>
+<div class="hl"><img id="alg" class="nlg"><h2 style="margin:0;color:#fff;font-size:17px">SarKaSar Admin</h2></div>
+<div class="hbtns"><button class="pvb" onclick="location.href='dashboard.html?preview=1'">👁️ ကျောင်းသားမြင်ကွင်း ကြည့်ရန်</button><button class="ob" onclick="lm.style.display='flex'">ထွက်မည်</button></div>
+</header>
+<div class="wrap">
+<div class="box" id="fb"><h2 id="fh">➕ သင်ခန်းစာအသစ် တင်ရန်</h2>
+<label>၁။ အတန်း အမည် (စိတ်ကြိုက် ရိုက်ထည့်ပါ) *</label><input id="gr" list="g-hints" placeholder="ဥပမာ - Grade 1"><datalist id="g-hints"><option value="Grade 1"><option value="Grade 2"><option value="Grade 3"><option value="Grade 4"><option value="Grade 5"></datalist>
+<label>၂။ ဘာသာရပ် အမည် *</label><input id="sb" placeholder="ဥပမာ - မြန်မာစာ, အင်္ဂလိပ်စာ">
+<label>၃။ Unit / အခန်း အမည် *</label><input id="un" class="hi" placeholder="ဥပမာ - Unit 1 (သို့မဟုတ်) အခန်း (၁)">
+<label>၄။ Lesson / သင်ခန်းစာခွဲ အမည် *</label><input id="ch" class="hi" placeholder="ဥပမာ - Lesson 1 (အ အာ အား)">
+<label>၅။ ဂိမ်း / စာအုပ် / Worksheet ခေါင်းစဉ်အမည် *</label><input id="tl" placeholder="ဥပမာ - Flash Card ကြည့်မယ်">
+<label>၆။ 📖 လေ့လာရန် စာအုပ် (PDF / Canva / Google Drive Link)</label><input id="pu" placeholder="Canva Public View Link သို့မဟုတ် Google Drive Link">
+<label>၇။ 🎮 Game Link (Wordwall Link သို့မဟုတ် Embed Code)</label><input id="gu" placeholder="Wordwall Link သို့မဟုတ် Embed Code">
+<label>၈။ 📄 Live Worksheet Link</label><input id="wu" placeholder="Liveworksheets Link">
+<label>၉။ မျက်နှာဖုံးပုံ နေရာ (မထည့်ပါက ဆရာမပုံ အလိုအလျောက် ပေါ်ပါမည်)</label><input type="file" id="cfile" accept="image/*" onchange="handleImg(this)"><img id="pimg" class="prev-img">
+<div class="row"><button id="svb" class="ab" onclick="sv()">သင်ခန်းစာ တင်မည်</button><button id="cnb" class="cb" onclick="cn()">မပြင်တော့ပါ</button></div>
+</div>
+<div class="box"><h2>👨‍🎓 ကျောင်းသားစာရင်း</h2><div id="sl">ဖတ်နေပါသည်...</div></div>
+<div class="box"><h2>📚 တင်ပြီးသား သင်ခန်းစာများ (အတန်း ▸ ဘာသာရပ် ▸ Unit ▸ Lesson)</h2>
+<div class="tabs" id="gt"></div><div class="tabs" id="st"></div><div class="tabs" id="ut"></div><div class="tabs" id="ct"></div><div id="ll">ဖတ်နေပါသည်...</div></div>
+</div>
+<div id="lm" class="lm"><div class="lb"><h3 style="margin:0 0 8px">ထွက်မှာ သေချာပြီလား?</h3><div class="lbtns"><button class="yb" onclick="lo()">Yes</button><button class="nb" onclick="lm.style.display='none'">No</button></div></div></div>
+<div id="tst" class="toast">ထွက်ရန် နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ</div>
+<script>
+document.getElementById('alg').src='https://i.ibb.'+'co/wNvyyh9X/IMG-20261221-131740-447.jpg';
+const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='https://www.'+'gstatic'+'.com/firebasejs/10.7.1/'+n;s.onload=r;document.head.appendChild(s);});
+let auth,db,eid=null,mp={},bk=0,imgData="",all=[],fG="",fS="",fU="",fC="";
+history.pushState(null,null,location.href);
+window.onpopstate=()=>{const n=Date.now();if(n-bk<2000)history.back();else{bk=n;tst.style.display="block";setTimeout(()=>tst.style.display="none",2000);history.pushState(null,null,location.href);}};
+(async()=>{await ld('firebase-app-compat.js');await ld('firebase-auth-compat.js');await ld('firebase-firestore-compat.js');firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});auth=firebase.auth();db=firebase.firestore();
+auth.onAuthStateChanged(async u=>{if(!u)return location.href="index.html";const d=await db.collection("users").doc(u.uid).get();if(!d.exists||d.data().role!=="admin")location.href="dashboard.html";else{ls();la();}});})();
+
+function handleImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=450;let w=im.width,h=im.height;if(w>m){h*=m/w;w=m;}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);imgData=c.toDataURL('image/jpeg',0.72);pimg.src=imgData;pimg.style.display="block";};im.src=e.target.result;};r.readAsDataURL(f);}
+
+async function ls(){const s=await db.collection("users").get();let h="";s.forEach(d=>{const u=d.data();if(u.role==="student")h+=`<div class="li"><div><strong>${u.name}</strong> (${u.grade}) - <small>${u.email}</small> [${u.status}]</div><div>${u.status!=='approved'?`<button class="ap" onclick="cs('${d.id}','approved')">Approve</button> `:''}<button class="rm" onclick="delU('${d.id}','${u.name}')">Remove</button></div></div>`;});sl.innerHTML=h||"<p>မရှိသေးပါ။</p>";}
+async function cs(id,st){await db.collection("users").doc(id).update({status:st});ls();}
+async function delU(id,nm){if(confirm(nm+" ကို အပြီးတိုင် ဖျက်မှာ သေချာပါသလား?")){await db.collection("users").doc(id).delete();ls();}}
+
+async function sv(){
+const grade=gr.value.trim(),subject=sb.value.trim(),unit=un.value.trim()||"Unit 1",chapter=ch.value.trim()||"Lesson 1",title=tl.value.trim();let rg=gu.value.trim();
+if(!grade||!subject||!title)return alert("အတန်း၊ ဘာသာရပ်နှင့် ခေါင်းစဉ်အမည် ထည့်ပါ");
+const gameUrl=rg.includes('src="')?rg.split('src="')[1].split('"')[0]:rg,pdfUrl=pu.value.trim(),worksheetUrl=wu.value.trim();
+const o={grade,subject,unit,chapter,title,gameUrl,pdfUrl,worksheetUrl,coverUrl:imgData};
+if(eid){await db.collection("lessons").doc(eid).update(o);alert("ပြင်ပြီးပါပြီ!");cn();}else{o.createdAt=new Date();await db.collection("lessons").add(o);alert("တင်ပြီးပါပြီ!");clr();}
+fG=grade;fS=subject;fU=unit;fC=chapter;la();
+}
+function ed(id){const l=mp[id];if(!l)return;eid=id;gr.value=l.grade||"";sb.value=l.subject||"";un.value=l.unit||"Unit 1";ch.value=l.chapter||"";tl.value=l.title||"";gu.value=l.gameUrl||"";pu.value=l.pdfUrl||"";wu.value=l.worksheetUrl||"";imgData=l.coverUrl||"";if(imgData){pimg.src=imgData;pimg.style.display="block";}else pimg.style.display="none";fh.innerText="✏️ ပြင်ဆင်နေပါသည်";svb.innerText="ပြင်ဆင်မှု သိမ်းမည်";svb.style.background="#FFD166";cnb.style.display="block";fb.scrollIntoView({behavior:"smooth"});}
+function cn(){eid=null;clr();fh.innerText="➕ သင်ခန်းစာအသစ် တင်ရန်";svb.innerText="သင်ခန်းစာ တင်မည်";svb.style.background="#06D6A0";cnb.style.display="none";}
+function clr(){["tl","gu","pu","wu","cfile"].forEach(i=>document.getElementById(i).value="");imgData="";pimg.style.display="none";}
+
+async function la(){const s=await db.collection("lessons").get();mp={};all=[];s.forEach(d=>{const l=d.data();mp[d.id]=l;all.push({id:d.id,...l});});renderAdminTree();}
+function renderAdminTree(){
+if(!all.length){gt.innerHTML="";st.innerHTML="";ut.innerHTML="";ct.innerHTML="";ll.innerHTML="<p>သင်ခန်းစာ မရှိသေးပါ။</p>";return;}
+const gs=[...new Set(all.map(x=>x.grade))];if(!fG||!gs.includes(fG))fG=gs[0];
+gt.innerHTML=gs.map(g=>`<button class="tb ${g===fG?'on':''}" onclick="fG='${g}';fS='';fU='';fC='';renderAdminTree()">🎒 ${g}</button>`).join('');
+const byG=all.filter(x=>x.grade===fG);const ss=[...new Set(byG.map(x=>x.subject))];if(!fS||!ss.includes(fS))fS=ss[0];
+st.innerHTML=ss.map(s=>`<button class="tb ${s===fS?'on':''}" onclick="fS='${s}';fU='';fC='';renderAdminTree()">📘 ${s}</button>`).join('');
+const byS=byG.filter(x=>x.subject===fS);const us=[...new Set(byS.map(x=>x.unit||"Unit 1"))];if(!fU||!us.includes(fU))fU=us[0];
+ut.innerHTML=us.map(u=>`<button class="ctb ${u===fU?'on':''}" onclick="fU='${u}';fC='';renderAdminTree()">📂 ${u}</button>`).join('');
+const byU=byS.filter(x=>(x.unit||"Unit 1")===fU);const cs=[...new Set(byU.map(x=>x.chapter||"Lesson 1"))];if(!fC||!cs.includes(fC))fC=cs[0];
+ct.innerHTML=cs.map(c=>`<button class="ctb ${c===fC?'on':''}" onclick="fC='${c}';renderAdminTree()">📖 ${c}</button>`).join('');
+const items=byU.filter(x=>(x.chapter||"Lesson 1")===fC);
+ll.innerHTML=items.map(l=>`<div class="li"><div><strong>${l.title}</strong><div style="margin-top:4px">${l.pdfUrl?'<span class="bdg" style="background:#FEF3C7;color:#92400E">📖 စာအုပ်</span>':''}${l.gameUrl?'<span class="bdg" style="background:#E0F2FE;color:#0369A1">🎮 Game</span>':''}${l.worksheetUrl?'<span class="bdg" style="background:#DCFCE7;color:#15803D">📄 Worksheet</span>':''}</div></div><div><button class="ed" onclick="ed('${l.id}')">ပြင်မည်</button> <button class="rm" onclick="dl('${l.id}')">ဖျက်မည်</button></div></div>`).join('');
+}
+async function dl(id){if(confirm("ဖျက်မှာ သေချာပါသလား?")){await db.collection("lessons").doc(id).delete();la();}}
+async function lo(){await auth.signOut();location.href="index.html";}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SarKaSar စာကစား</title><link rel="manifest" href="manifest.json">
+<style>
+body{font-family:'Pyidaungsu',sans-serif;background:#F0F9FF radial-gradient(#BAE6FD 2px,transparent 2px);background-size:26px 26px;margin:0;min-height:100vh}
+header{background:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.06);position:sticky;top:0;z-index:99}
+.logo{color:#118AB2;font-size:18px;font-weight:bold;display:flex;align-items:center;gap:8px}.nav-lg{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFD166}
+.hbtns{display:flex;gap:6px;align-items:center}.snd-btn{background:#E0F2FE;color:#0369A1;border:none;padding:7px 11px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:12px}
+.adm-btn{background:#FFD166;color:#1E293B;border:none;padding:7px 11px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:12px;display:none}
+.out-btn{background:#FF6B8B;color:#fff;border:none;border-bottom:3px solid #D63D62;padding:7px 13px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:13px}
+.wrap{max-width:1000px;margin:16px auto;padding:0 14px}
+
+.pv-bar{display:none;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:14px;background:#fff;padding:10px;border-radius:18px}
+.pvg{background:#F1F5F9;border:none;padding:7px 13px;border-radius:11px;font-weight:bold;cursor:pointer;font-size:13px}.pvg.on{background:#EF476F;color:#fff}
+
+.info-bar{background:linear-gradient(135deg,#FFD166,#FF9E7D);padding:14px 18px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;box-shadow:0 4px 0 #F59E0B}
+.bdg{background:#fff;color:#1E293B;padding:5px 12px;border-radius:14px;font-weight:bold;font-size:13px}
+
+/* အပေါ်ဆုံး ဘာသာရပ် Bar */
+.top-nav{background:#fff;padding:12px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.05);margin-bottom:16px;text-align:center}
+.sub-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.sb-btn{border:none;padding:9px 15px;border-radius:15px;font-size:14px;cursor:pointer;font-weight:bold;background:#F1F5F9;color:#475569;border-bottom:4px solid #CBD5E1}
+.sb-btn.on{background:#118AB2;color:#fff;border-bottom-color:#0369A1}
+
+/* Unit နှင့် Lesson ရွေးချယ်ရန် ကတ်ပြားများ */
+.step-h{font-size:16px;color:#0F172A;margin:10px 0 12px;font-weight:bold}
+.back-btn{background:#fff;color:#118AB2;border:2px solid #BAE6FD;padding:8px 14px;border-radius:13px;font-weight:bold;cursor:pointer;margin-bottom:12px;display:inline-block;font-size:13px}
+.box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.u-card{background:#fff;border-radius:20px;padding:18px;text-align:center;cursor:pointer;border:3px solid #BAE6FD;box-shadow:0 5px 0 #7DD3FC}
+.l-card{background:#fff;border-radius:20px;padding:18px;text-align:center;cursor:pointer;border:3px solid #FDE68A;box-shadow:0 5px 0 #FCD34D}
+
+/* ကတ် (၃) ခု သီးသန့် မျက်နှာပြင် (နှိပ်မှ အထဲဝင်မည်) */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
+.cat-card{background:#fff;border-radius:22px;padding:22px 16px;text-align:center;cursor:pointer;border:3px solid #E2E8F0;box-shadow:0 6px 0 #CBD5E1;transition:.15s}
+.cat-card:hover{transform:translateY(-3px);border-color:#38BDF8}
+.cat-ico{font-size:44px;margin-bottom:8px}.cat-t{font-size:18px;font-weight:bold;color:#0F172A}.cat-c{font-size:13px;color:#64748B;margin-top:6px;font-weight:bold}
+
+/* ကတ်တစ်ခုချင်းစီ အတွင်းထဲမှ ဂိမ်း/စာအုပ်/Worksheet များ */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #CBD5E1;display:flex;flex-direction:column;border:3px solid #E2E8F0;text-align:center}
+.dn{position:absolute;top:10px;right:10px;background:#10B981;color:#fff;padding:4px 9px;border-radius:10px;font-size:11px;font-weight:bold}
+.cov{width:100%;height:175px;object-fit:cover;background:#FFFDF7}.cb{padding:14px;flex-grow:1;display:flex;flex-direction:column}
+.act-btn{width:100%;box-sizing:border-box;text-align:center;padding:11px;border-radius:15px;text-decoration:none;font-weight:bold;font-size:14px;border:none;cursor:pointer;font-family:inherit;margin-top:auto}
+.b-book{background:#FBBF24;color:#78350F;border-bottom:4px solid #D97706}
+.b-game{background:#38BDF8;color:#fff;border-bottom:4px solid #0284C7}
+.b-ws{background:#34D399;color:#064E3B;border-bottom:4px solid #059669}
+
+.wait{background:#FFF3CD;border:2px dashed #FFD166;padding:30px;border-radius:20px;text-align:center;margin-top:40px}
+.gm,.lm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:999}.gm{background:#0F172A;flex-direction:column}
+.mh{background:#1E293B;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.xb{background:#EF476F;color:#fff;border:none;padding:7px 14px;border-radius:10px;font-weight:bold;cursor:pointer}.fr{width:100%;flex-grow:1;border:none;background:#fff}
+.lm{background:rgba(15,23,42,.6);justify-content:center;align-items:center}.lb{background:#fff;padding:24px;border-radius:22px;width:280px;text-align:center;border-top:6px solid #FF6B8B}
+.lbtns{display:flex;gap:10px;margin-top:16px}.yb{flex:1;background:#EF476F;color:#fff;border:none;padding:10px;border-radius:11px;font-weight:bold}.nb{flex:1;background:#E2E8F0;border:none;padding:10px;border-radius:11px;font-weight:bold}
+.toast{display:none;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;z-index:10001}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><img id="dlg" class="nav-lg"><span>SarKaSar စာကစား</span></div>
+<div class="hbtns">
+<button id="snd" class="snd-btn" onclick="sndOn=!sndOn;this.innerText=sndOn?'🔊 အသံ':'🔇 ပိတ်'">🔊 အသံ</button>
+<button id="admb" class="adm-btn" onclick="location.href='admin.html'">⚙️ Admin</button>
+<button class="out-btn" onclick="lm.style.display='flex'">ထွက်မည်</button>
+</div>
+</header>
+<div class="wrap" id="mc"><p style="text-align:center">ပြင်ဆင်နေပါသည်...</p></div>
+<div id="gm" class="gm"><div class="mh"><span id="mt" style="color:#FFD166;font-weight:bold"></span><button class="xb" onclick="cg()">✖ ပိတ်မည်</button></div><iframe id="fr" class="fr" allowfullscreen></iframe></div>
+<div id="lm" class="lm"><div class="lb"><h3 style="margin:0 0 8px">ထွက်မှာ သေချာပြီလား?</h3><div class="lbtns"><button class="yb" onclick="lo()">Yes</button><button class="nb" onclick="lm.style.display='none'">No</button></div></div></div>
+<div id="tst" class="toast">ထွက်ရန် နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ</div>
+<script>
+document.getElementById('dlg').src='https://i.ibb.'+'co/wNvyyh9X/IMG-20261221-131740-447.jpg';
+const DEF_TR='https://i.ibb.'+'co/fzLHQc6D/IMG-20261226-230457-645.jpg';
+const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='https://www.'+'gstatic'+'.com/firebasejs/10.7.1/'+n;s.onload=r;document.head.appendChild(s);});
+let auth,db,uid="",isAdm=false,sGr="",sNm="",all=[],done=[],cSub="",cUn="",cCh="",step="units",cCat="",sndOn=true,bk=0,allGrades=[];
+
+function beep(){if(!sndOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=580;g.gain.setValueAtTime(0.1,c.currentTime);o.start();o.stop(c.currentTime+0.08);}catch(e){}}
+history.pushState(null,null,location.href);
+window.onpopstate=()=>{if(gm.style.display==="flex"){cg();history.pushState(null,null,location.href);return;}if(step!=="units"){beep();if(step==="items")step="cats";else if(step==="cats")step="lessons";else step="units";render();history.pushState(null,null,location.href);return;}const n=Date.now();if(n-bk<2000)history.back();else{bk=n;tst.style.display="block";setTimeout(()=>tst.style.display="none",2000);history.pushState(null,null,location.href);}};
+
+(async()=>{await ld('firebase-app-compat.js');await ld('firebase-auth-compat.js');await ld('firebase-firestore-compat.js');firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});auth=firebase.auth();db=firebase.firestore();
+auth.onAuthStateChanged(async u=>{if(!u)return location.href="index.html";uid=u.uid;const d=await db.collection("users").doc(uid).get();if(!d.exists){await auth.signOut();return location.href="index.html";}const data=d.data();
+if(data.role==="admin"){isAdm=true;admb.style.display="inline-block";sNm="Tr Aye Aye Aung";const snap=await db.collection("lessons").get();const gs=new Set(["Grade 1"]);snap.forEach(x=>gs.add(x.data().grade));allGrades=[...gs];sGr=allGrades[0];ft(sGr);}
+else if(data.status==="approved"){sGr=data.grade||"Grade 1";sNm=data.name;done=data.playedIds||[];ft(sGr);}
+else mc.innerHTML=`<div class="wait"><h2>⏳ ဆရာမထံမှ ခွင့်ပြုချက် စောင့်ဆိုင်းနေပါသည်</h2></div>`;});})();
+
+async function ft(g){sGr=g;cSub="";cUn="";cCh="";step="units";const s=await db.collection("lessons").where("grade","==",g).get();all=[];s.forEach(d=>all.push({id:d.id,...d.data()}));render();}
+
+function render(){
+const pvHtml=isAdm?`<div class="pv-bar" style="display:flex">${allGrades.map(g=>`<button class="pvg ${g===sGr?'on':''}" onclick="beep();ft('${g}')">🎒 ${g}</button>`).join('')}</div>`:'';
+const info=`<div class="info-bar"><div><strong>👋 မင်္ဂလာပါ ${sNm}</strong> <span class="bdg">🎒 ${sGr}</span></div><span class="bdg" id="sc">⭐ ကြယ်ပွင့်: ${done.length*5} လုံး</span></div>`;
+
+if(!all.length){mc.innerHTML=pvHtml+info+`<p style="text-align:center;padding:30px">သင်ခန်းစာ မတင်ရသေးပါခင်ဗျာ။</p>`;return;}
+
+const subs=[...new Set(all.map(i=>i.subject))];if(!cSub||!subs.includes(cSub))cSub=subs[0];
+const topNav=`<div class="top-nav"><div class="sub-row">${subs.map(s=>`<button class="sb-btn ${s===cSub?'on':''}" onclick="beep();cSub='${s}';step='units';render()">📘 ${s}</button>`).join('')}</div></div>`;
+const bySub=all.filter(i=>i.subject===cSub);
+
+if(step==="units"){
+const us=[...new Set(bySub.map(i=>i.unit||"Unit 1"))];
+mc.innerHTML=pvHtml+info+topNav+`<div class="step-h">📂 ${cSub} - Unit ရွေးချယ်ပါ</div><div class="box-grid">${us.map(u=>`<div class="u-card" onclick="beep();cUn='${u}';step='lessons';render()"><div style="font-size:34px;margin-bottom:6px">📂</div><div style="font-size:16px;font-weight:bold;color:#0369A1">${u}</div></div>`).join('')}</div>`;
+}
+else if(step==="lessons"){
+const byU=bySub.filter(i=>(i.unit||"Unit 1")===cUn);
+const chs=[...new Set(byU.map(i=>i.chapter||"Lesson 1"))];
+mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='units';render()">← Unit များသို့ ပြန်သွားရန်</button><div class="step-h">📖 ${cUn} - Lesson ရွေးချယ်ပါ</div><div class="box-grid">${chs.map(c=>`<div class="l-card" onclick="beep();cCh='${c}';step='cats';render()"><div style="font-size:34px;margin-bottom:6px">📖</div><div style="font-size:16px;font-weight:bold;color:#92400E">${c}</div></div>`).join('')}</div>`;
+}
+else if(step==="cats"){
+const items=bySub.filter(i=>(i.unit||"Unit 1")===cUn&&(i.chapter||"Lesson 1")===cCh);
+const bCnt=items.filter(d=>d.pdfUrl).length,gCnt=items.filter(d=>d.gameUrl).length,wCnt=items.filter(d=>d.worksheetUrl).length;
+mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='lessons';render()">← Lesson များသို့ ပြန်သွားရန်</button><div class="step-h">✨ ${cUn} ▸ ${cCh}</div>
+<div class="cat-grid">
+<div class="cat-card" onclick="beep();cCat='book';step='items';render()"><div class="cat-ico">📖</div><div class="cat-t">လေ့လာရန် စာအုပ်</div><div class="cat-c">${bCnt} ခု ရှိသည် (နှိပ်၍ကြည့်ပါ →)</div></div>
+<div class="cat-card" onclick="beep();cCat='game';step='items';render()"><div class="cat-ico">🎮</div><div class="cat-t">Games (ဂိမ်းများ)</div><div class="cat-c">${gCnt} ခု ရှိသည် (နှိပ်၍ဆော့ပါ →)</div></div>
+<div class="cat-card" onclick="beep();cCat='ws';step='items';render()"><div class="cat-ico">📄</div><div class="cat-t">Live Worksheets</div><div class="cat-c">${wCnt} ခု ရှိသည် (နှိပ်၍ဖြေပါ →)</div></div>
+</div>`;
+}
+else{
+const items=bySub.filter(i=>(i.unit||"Unit 1")===cUn&&(i.chapter||"Lesson 1")===cCh);
+let listHtml="",catTitle="";
+if(cCat==="book"){catTitle="📖 လေ့လာရန် စာအုပ်များ";const arr=items.filter(d=>d.pdfUrl);listHtml=arr.length?arr.map(d=>{const img=d.coverUrl||DEF_TR;const t=d.title.replace(/'/g,"\\'");return`<div class="card"><img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4><button class="act-btn b-book" onclick="ob('${d.pdfUrl}','${t}')">📖 စာအုပ်ဖတ်မယ် →</button></div></div>`;}).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">စာအုပ် မထည့်ရသေးပါ။</p>`;}
+else if(cCat==="game"){catTitle="🎮 Games (ဂိမ်းများ)";const arr=items.filter(d=>d.gameUrl);listHtml=arr.length?arr.map(d=>{const img=d.coverUrl||DEF_TR;const t=d.title.replace(/'/g,"\\'");const isDone=done.includes(d.id);return`<div class="card">${isDone?'<span class="dn">✅ ဆော့ပြီးပြီ</span>':''}<img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4><button class="act-btn b-game" onclick="og('${d.id}','${d.gameUrl}','${t}')">🎮 ဂိမ်းကစားမယ် →</button></div></div>`;}).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">ဂိမ်း မထည့်ရသေးပါ။</p>`;}
+else{catTitle="📄 Live Worksheets";const arr=items.filter(d=>d.worksheetUrl);listHtml=arr.length?arr.map(d=>{const img=d.coverUrl||DEF_TR;return`<div class="card"><img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4><a href="${d.worksheetUrl}" target="_blank" onclick="beep()" class="act-btn b-ws">📄 လေ့ကျင့်ခန်း ဖြေမယ် →</a></div></div>`;}).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">Live Worksheet မထည့်ရသေးပါ။</p>`;}
+mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='cats';render()">← စာအုပ် / Game / Worksheet ရွေးရန် ပြန်သွားမည်</button><div class="step-h">${catTitle}</div><div class="grid">${listHtml}</div>`;
+}
+}
+async function og(id,u,t){beep();if(!isAdm&&!done.includes(id)){done.push(id);const el=document.getElementById('sc');if(el)el.innerText=`⭐ ကြယ်ပွင့်: ${done.length*5} လုံး`;render();if(uid)await db.collection("users").doc(uid).update({playedIds:done});}mt.innerText="🎮 "+t;fr.src=u;gm.style.display="flex";}
+function ob(u,t){beep();mt.innerText="📖 "+t;fr.src=u;gm.style.display="flex";}
+function cg(){beep();fr.src="";gm.style.display="none";}
+async function lo(){await auth.signOut();location.href="index.html";}
+</script>
+</body>
+</html>
