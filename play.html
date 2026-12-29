@@ -4,13 +4,27 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SarKaSar စာကစား - Live Worksheet</title>
 <style>
-body{font-family:'Pyidaungsu',sans-serif;background:#F8FAFC;margin:0;display:flex;flex-direction:column;height:100vh}
+body{font-family:'Pyidaungsu',sans-serif;background:#FFFDF7 radial-gradient(#FDE68A 2px,transparent 2px);background-size:24px 24px;margin:0;display:flex;flex-direction:column;height:100vh}
 header{background:#118AB2;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .hl{display:flex;align-items:center;gap:8px}.nlg{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #FFD166;background:#fff}
-.word-bank{background:#FFFBEB;border-bottom:2px solid #FDE68A;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.wb-chip{background:#FFD166;color:#1E293B;padding:6px 14px;border-radius:12px;font-weight:bold;cursor:pointer;border:2px solid #F59E0B;font-size:14px}
-.wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;transform:scale(1.06)}
-.stage{flex:1;overflow:auto;padding:14px;display:flex;justify-content:center;align-items:flex-start}
+.word-bank{background:#FFFBEB;border-bottom:3px solid #FCD34D;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wb-chip{background:#FFD166;color:#1E293B;padding:7px 15px;border-radius:14px;font-weight:bold;cursor:pointer;border:2px solid #F59E0B;border-bottom:4px solid #D97706;font-size:15px}
+.wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;border-bottom-color:#881337;transform:scale(1.06)}
+.stage{flex:1;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
+.smart-wrap{max-width:720px;width:100%;display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
+.ws-note{background:#FEF3C7;border:2px solid #F59E0B;border-radius:16px;padding:14px 16px;color:#78350F;font-size:15px;line-height:1.7}
+.q-card{background:#fff;border-radius:20px;padding:16px;border:3px solid #BAE6FD;box-shadow:0 5px 0 #7DD3FC;font-size:16px;line-height:1.8;color:#1E293B}
+.q-card:nth-child(even){border-color:#FDE68A;box-shadow:0 5px 0 #FCD34D}
+.q-num{display:inline-block;background:#118AB2;color:#fff;padding:2px 10px;border-radius:10px;font-size:13px;font-weight:bold;margin-right:8px}
+.s-blank{display:inline-block;min-width:85px;padding:2px 10px;margin:0 4px;border-bottom:3px dashed #118AB2;background:#F0F9FF;border-radius:8px;text-align:center;font-weight:bold;color:#0369A1;cursor:pointer;vertical-align:middle}
+.s-inp{width:110px;padding:4px 8px;margin:0 4px;border:2px solid #38BDF8;border-radius:10px;font-size:15px;font-weight:bold;text-align:center;font-family:inherit}
+.s-sel{padding:4px 8px;margin:0 4px;border:2px solid #F59E0B;border-radius:10px;font-size:15px;font-weight:bold;background:#FFFBEB;font-family:inherit}
+.s-ok{background:#D1FAE5!important;border-color:#10B981!important;color:#065F46!important}
+.s-bad{background:#FEE2E2!important;border-color:#EF476F!important;color:#991B1B!important}
+.m-row{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.m-btn{flex:1;padding:10px;border-radius:14px;border:2px solid #CBD5E1;background:#F8FAFC;font-weight:bold;font-size:15px;cursor:pointer;text-align:center}
+.m-btn.msel{border-color:#F59E0B;background:#FEF3C7}
+.exp-inline{display:none;margin-top:10px;background:#FFFBEB;border-left:5px solid #F59E0B;padding:8px 12px;border-radius:10px;font-size:14px;color:#78350F}
 .ws-sheet{position:relative;display:inline-block;box-shadow:0 6px 20px rgba(0,0,0,.15);background:#fff}
 .ws-sheet img{display:block;max-width:100%;height:auto}
 .ws-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -46,7 +60,7 @@ footer{background:#fff;padding:10px 16px;border-top:2px solid #E2E8F0;display:fl
 <script>
 document.getElementById('plg').src='https://i.ibb.'+'co/wNvyyh9X/IMG-20261221-131740-447.jpg';
 const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='https://www.'+'gstatic'+'.com/firebasejs/10.7.1/'+n;s.onload=r;document.head.appendChild(s);});
-let db,curWs=null,userAns={},selWord="",matchStart=-1,matchPairs=[],wsChecked=false,tSec=0,tInt=null;
+let db,wsModeCur="",curWs=null,smartItems=[],userAns={},selWord="",matchStart=-1,matchPairs=[],wsChecked=false,tSec=0,tInt=null,smL=-1;
 
 (async()=>{
   const id=new URLSearchParams(location.search).get('id');
@@ -55,25 +69,89 @@ let db,curWs=null,userAns={},selWord="",matchStart=-1,matchPairs=[],wsChecked=fa
   firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});
   db=firebase.firestore();
   const doc=await db.collection("lessons").doc(id).get();
-  if(!doc.exists||!doc.data().interactiveWs){stage.innerHTML="<p style='padding:30px'>Worksheet မတွေ့ရှိပါ။</p>";return;}
-  const data=doc.data();wTitle.innerText=data.title+" (Tr Aye Aye Aung)";curWs=data.interactiveWs;
-  stage.innerHTML=`<div class="ws-sheet"><img src="${curWs.bg}" onload="drawMatchLines()"><svg id="wsSvg" class="ws-svg"></svg><div id="wspBoxes"></div></div>`;
+  if(!doc.exists){stage.innerHTML="<p style='padding:30px'>Worksheet မတွေ့ရှိပါ။</p>";return;}
+  const data=doc.data();wTitle.innerText=data.title+" (Tr Aye Aye Aung)";
+  if(data.smartWs){wsModeCur="smart";curWs=data.smartWs;}
+  else if(data.interactiveWs){wsModeCur="canva";curWs=data.interactiveWs;}
+  else{stage.innerHTML="<p style='padding:30px'>Worksheet မရှိသေးပါ။</p>";return;}
   resetWs();
 })();
 
+function parseSmartText(raw,fillType){
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  let qList=[],mLeft=[],mRight=[],ansCounter=0;
+  lines.forEach(line=>{
+    let [qPart,expPart]=line.split('//');
+    qPart=qPart.trim();expPart=(expPart||'').trim();
+    if(qPart.includes('=')&&!qPart.includes('[')&&!qPart.includes('(')){
+      const [l,r]=qPart.split('=').map(s=>s.trim());
+      if(l&&r){const id=mLeft.length;mLeft.push({id,text:l,exp:expPart});mRight.push({id,text:r});}
+    }else{
+      let html=qPart;
+      html=html.replace(/\[([^\]]+)\]/g,(_,ans)=>{const idx=ansCounter++;return `<span data-idx="${idx}" data-type="${fillType}" data-ans="${ans.trim()}" data-exp="${expPart}"></span>`;});
+      html=html.replace(/\(([^)]+)\)/g,(_,grp)=>{const idx=ansCounter++;const opts=grp.split('|').map(o=>o.trim());let correct="";const cleanOpts=opts.map(o=>{if(o.startsWith('*')){correct=o.slice(1).trim();return correct;}return o;});return `<span data-idx="${idx}" data-type="select" data-ans="${correct}" data-opts="${cleanOpts.join(',')}" data-exp="${expPart}"></span>`;});
+      qList.push({html,exp:expPart});
+    }
+  });
+  return {qList,mLeft,mRight,ansCounter};
+}
+
 function resetWs(){
   if(!curWs)return;
-  userAns={};selWord="";matchStart=-1;matchPairs=[];wsChecked=false;expPop.style.display="none";
+  userAns={};selWord="";matchStart=-1;matchPairs=[];wsChecked=false;expPop.style.display="none";smL=-1;
   wsScore.innerText="ဖြေဆိုပြီးပါက Check Answers နှိပ်ပါ";wsScore.style.color="#118AB2";
   clearInterval(tInt);tSec=0;wsTimer.innerText="⏱️ 00:00";
   tInt=setInterval(()=>{tSec++;const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');wsTimer.innerText=`⏱️ ${m}:${s}`;},1000);
-  const words=curWs.boxes.filter(b=>b.type==='word').map(b=>b.ans).filter(Boolean);
-  if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}else wordBank.style.display="none";
-  renderWsBoxes();drawMatchLines();
+
+  if(wsModeCur==="smart"){
+    const parsed=parseSmartText(curWs.raw,curWs.fillType);
+    smartItems=[];
+    let noteHtml=curWs.note?`<div class="ws-note"><strong>📌 မှတ်စု / လမ်းညွှန်ချက်:</strong><br>${curWs.note.replace(/\n/g,'<br>')}</div>`:'';
+    let bgHtml=curWs.bg?`<img src="${curWs.bg}" style="width:100%;max-height:240px;object-fit:contain;border-radius:16px;background:#fff;padding:6px">`:'';
+    let cardsHtml=parsed.qList.map((q,qi)=>{
+      const div=document.createElement('div');div.innerHTML=q.html;
+      div.querySelectorAll('span[data-idx]').forEach(sp=>{
+        const idx=+sp.dataset.idx,tp=sp.dataset.type,ans=sp.dataset.ans,exp=sp.dataset.exp,opts=sp.dataset.opts||'';
+        smartItems[idx]={type:tp,ans,exp,opts};
+        if(tp==='word')sp.outerHTML=`<span id="sb_${idx}" class="s-blank" onclick="fillSmartWord(${idx})">...</span>`;
+        else if(tp==='text')sp.outerHTML=`<input id="sb_${idx}" class="s-inp" oninput="userAns[${idx}]=this.value" placeholder="?">`;
+        else if(tp==='select'){const oArr=opts.split(',');sp.outerHTML=`<select id="sb_${idx}" class="s-sel" onchange="userAns[${idx}]=this.value"><option value="">-- ရွေးပါ --</option>${oArr.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`;}
+      });
+      return `<div class="q-card" onclick="toggleInlineExp(this)"><span class="q-num">မေးခွန်း ${qi+1}</span>${div.innerHTML}${q.exp?`<div class="exp-inline">💡 ${q.exp}</div>`:''}</div>`;
+    }).join('');
+    if(parsed.mLeft.length){
+      const shufR=[...parsed.mRight].sort(()=>Math.random()-0.5);
+      cardsHtml+=`<div class="q-card"><div style="font-weight:bold;color:#118AB2;margin-bottom:6px">🔗 ဘယ်ဘက်နှင့် ညာဘက် မှန်ကန်စွာ တွဲပါ (နှိပ်၍တွဲပါ)</div>`+
+      parsed.mLeft.map((l,i)=>`<div class="m-row"><div id="ml_${l.id}" class="m-btn" onclick="pickSmartMatch('L',${l.id})">${l.text}</div><div id="mr_${shufR[i].id}" class="m-btn" onclick="pickSmartMatch('R',${shufR[i].id})">${shufR[i].text}</div></div>`).join('')+`</div>`;
+      curWs._mCount=parsed.mLeft.length;
+    }else curWs._mCount=0;
+    stage.innerHTML=`<div class="smart-wrap">${noteHtml}${bgHtml}${cardsHtml}</div>`;
+    const words=smartItems.filter(x=>x&&x.type==='word').map(x=>x.ans);
+    if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}else wordBank.style.display="none";
+  }else{
+    let noteBar=curWs.note?`<div class="ws-note" style="max-width:720px;margin:0 auto 12px"><strong>📌 မှတ်စု:</strong> ${curWs.note.replace(/\n/g,'<br>')}</div>`:'';
+    stage.innerHTML=`<div style="width:100%;text-align:center">${noteBar}<div class="ws-sheet"><img src="${curWs.bg}" onload="drawMatchLines()"><svg id="wsSvg" class="ws-svg"></svg><div id="wspBoxes"></div></div></div>`;
+    const words=curWs.boxes.filter(b=>b.type==='word').map(b=>b.ans).filter(Boolean);
+    if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}else wordBank.style.display="none";
+    renderWsBoxes();drawMatchLines();
+  }
 }
 function pickWord(el,w){document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;el.classList.add('sel');}
+function fillSmartWord(idx){if(wsChecked)return;const el=document.getElementById('sb_'+idx);if(selWord){userAns[idx]=selWord;el.innerText=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else{userAns[idx]="";el.innerText="...";}}
+function pickSmartMatch(side,id){
+  if(wsChecked)return;
+  if(side==='L'){document.querySelectorAll('[id^="ml_"]').forEach(e=>e.classList.remove('msel'));smL=id;document.getElementById('ml_'+id).classList.add('msel');}
+  else if(smL>=0){
+    matchPairs=matchPairs.filter(p=>p[0]!==smL&&p[1]!==id);matchPairs.push([smL,id]);
+    const colors=['#BAE6FD','#FDE68A','#DDD6FE','#FBCFE8','#BBF7D0'];const col=colors[matchPairs.length%colors.length];
+    document.getElementById('ml_'+smL).style.background=col;document.getElementById('mr_'+id).style.background=col;
+    document.getElementById('ml_'+smL).classList.remove('msel');smL=-1;
+  }
+}
+function toggleInlineExp(card){if(!wsChecked)return;const ex=card.querySelector('.exp-inline');if(ex)ex.style.display=ex.style.display==='block'?'none':'block';}
 function renderWsBoxes(){
-  wspBoxes.innerHTML=curWs.boxes.map((b,i)=>{
+  const boxEl=document.getElementById('wspBoxes');if(!boxEl)return;
+  boxEl.innerHTML=curWs.boxes.map((b,i)=>{
     const st=`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;
     if(b.type==='text')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><input value="${userAns[i]||''}" oninput="userAns[${i}]=this.value" placeholder="?"></div>`;
     if(b.type==='select'){const opts=(b.opts||'').split(',').map(o=>o.trim()).filter(Boolean);return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><select onchange="userAns[${i}]=this.value"><option value="">-- ရွေးပါ --</option>${opts.map(o=>`<option value="${o}" ${userAns[i]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;}
@@ -85,39 +163,28 @@ function renderWsBoxes(){
 }
 function fillWord(i){if(wsChecked){showExp(i);return;}if(selWord){userAns[i]=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else userAns[i]="";renderWsBoxes();}
 function toggleTick(i){if(wsChecked){showExp(i);return;}userAns[i]=userAns[i]==='yes'?'no':'yes';renderWsBoxes();}
-function clickMatch(i){
-  if(wsChecked){showExp(i);return;}
-  if(matchStart<0){matchStart=i;renderWsBoxes();return;}if(matchStart===i){matchStart=-1;renderWsBoxes();return;}
-  matchPairs=matchPairs.filter(p=>p[0]!==matchStart&&p[1]!==matchStart&&p[0]!==i&&p[1]!==i);
-  matchPairs.push([matchStart,i]);matchStart=-1;renderWsBoxes();drawMatchLines();
-}
-function drawMatchLines(){
-  const svg=document.getElementById('wsSvg');if(!svg)return;
-  svg.innerHTML=matchPairs.map(([a,b])=>{
-    const ba=curWs.boxes[a],bb=curWs.boxes[b];let col="#0284C7";
-    if(wsChecked)col=(ba.ans.trim()===bb.ans.trim()&&ba.ans.trim()!=="")?"#10B981":"#EF476F";
-    return `<line x1="${ba.x+ba.w/2}%" y1="${ba.y+ba.h/2}%" x2="${bb.x+bb.w/2}%" y2="${bb.y+bb.h/2}%" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
-  }).join('');
-}
+function clickMatch(i){if(wsChecked){showExp(i);return;}if(matchStart<0){matchStart=i;renderWsBoxes();return;}if(matchStart===i){matchStart=-1;renderWsBoxes();return;}matchPairs=matchPairs.filter(p=>p[0]!==matchStart&&p[1]!==matchStart&&p[0]!==i&&p[1]!==i);matchPairs.push([matchStart,i]);matchStart=-1;renderWsBoxes();drawMatchLines();}
+function drawMatchLines(){const svg=document.getElementById('wsSvg');if(!svg||!curWs.boxes)return;svg.innerHTML=matchPairs.map(([a,b])=>{const ba=curWs.boxes[a],bb=curWs.boxes[b];let col="#0284C7";if(wsChecked)col=(ba.ans.trim()===bb.ans.trim()&&ba.ans.trim()!=="")?"#10B981":"#EF476F";return `<line x1="${ba.x+ba.w/2}%" y1="${ba.y+ba.h/2}%" x2="${bb.x+bb.w/2}%" y2="${bb.y+bb.h/2}%" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;}).join('');}
 function showExp(i){if(!wsChecked)return;const exp=curWs.boxes[i]?.exp;if(exp){expText.innerText=exp;expPop.style.display="block";}}
 function checkWs(){
   clearInterval(tInt);wsChecked=true;let total=0,score=0;
-  curWs.boxes.forEach((b,i)=>{
-    const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;
-    total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();
-    const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');
-    if(ok){score++;el.classList.add('ok');}else el.classList.add('bad');
-  });
-  const matchBoxes=curWs.boxes.map((b,i)=>b.type==='match'?i:-1).filter(i=>i>=0);
-  if(matchBoxes.length){
-    total+=Math.floor(matchBoxes.length/2);
-    matchPairs.forEach(([a,b])=>{
-      const ok=curWs.boxes[a].ans.trim()===curWs.boxes[b].ans.trim()&&curWs.boxes[a].ans.trim()!=='';
-      document.getElementById('ab_'+a)?.classList.add(ok?'ok':'bad');document.getElementById('ab_'+b)?.classList.add(ok?'ok':'bad');
-      if(ok)score++;
+  if(wsModeCur==="smart"){
+    smartItems.forEach((it,idx)=>{
+      if(!it)return;total++;const el=document.getElementById('sb_'+idx);
+      const u=(userAns[idx]||'').trim().toLowerCase(),a=(it.ans||'').trim().toLowerCase();
+      if(u===a&&a!==''){score++;el?.classList.add('s-ok');}else el?.classList.add('s-bad');
     });
+    if(curWs._mCount){
+      total+=curWs._mCount;
+      matchPairs.forEach(([l,r])=>{const ok=(l===r);document.getElementById('ml_'+l)?.classList.add(ok?'s-ok':'s-bad');document.getElementById('mr_'+r)?.classList.add(ok?'s-ok':'s-bad');if(ok)score++;});
+    }
+    document.querySelectorAll('.exp-inline').forEach(e=>e.style.display='block');
+  }else{
+    curWs.boxes.forEach((b,i)=>{const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');if(ok){score++;el.classList.add('ok');}else el.classList.add('bad');});
+    const matchBoxes=curWs.boxes.map((b,i)=>b.type==='match'?i:-1).filter(i=>i>=0);
+    if(matchBoxes.length){total+=Math.floor(matchBoxes.length/2);matchPairs.forEach(([a,b])=>{const ok=curWs.boxes[a].ans.trim()===curWs.boxes[b].ans.trim()&&curWs.boxes[a].ans.trim()!=='';document.getElementById('ab_'+a)?.classList.add(ok?'ok':'bad');document.getElementById('ab_'+b)?.classList.add(ok?'ok':'bad');if(ok)score++;});}
+    drawMatchLines();
   }
-  drawMatchLines();
   wsScore.innerText=`🎉 ရမှတ်: ${score} / ${total} မှတ်`;wsScore.style.color="#059669";
 }
 </script>

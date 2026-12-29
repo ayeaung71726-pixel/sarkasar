@@ -1,28 +1,41 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SarKaSar စာကစား - Admin</title><link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SarKaSar စာကစား - Admin</title>
+<link rel="manifest" href="manifest.json">
 <style>
 body{font-family:'Pyidaungsu',sans-serif;background:#FFFDF7;margin:0}
 header{background:#118AB2;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.hl{display:flex;align-items:center;gap:8px}.nlg{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFD166;background:#fff}
-.hbtns{display:flex;gap:6px}.pvb{background:#FFD166;color:#1E293B;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+.hl{display:flex;align-items:center;gap:8px}
+.nlg{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFD166;background:#fff}
+.hbtns{display:flex;gap:6px}
+.pvb{background:#FFD166;color:#1E293B;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
 .ob{background:#EF476F;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
-.wrap{max-width:950px;margin:18px auto;padding:0 14px}.box{background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.07);margin-bottom:20px}
-h2{color:#118AB2;margin:0 0 10px;font-size:18px}label{display:block;font-weight:bold;color:#334155;margin-top:9px;font-size:14px}
+.wrap{max-width:950px;margin:18px auto;padding:0 14px}
+.box{background:#fff;padding:18px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.07);margin-bottom:20px}
+h2{color:#118AB2;margin:0 0 10px;font-size:18px}
+label{display:block;font-weight:bold;color:#334155;margin-top:9px;font-size:14px}
 input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;border:2px solid #e2e8f0;border-radius:10px;box-sizing:border-box;font-size:14px;font-family:inherit}
-.hi{border-color:#F59E0B;background:#FFFBEB}.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
-.ab{flex:1;background:#06D6A0;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}.cb{background:#94A3B8;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;display:none;cursor:pointer}
+.hi{border-color:#F59E0B;background:#FFFBEB}
+.row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.ab{flex:1;background:#06D6A0;border:none;padding:13px;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer}
+.cb{background:#94A3B8;color:#fff;border:none;padding:13px;border-radius:10px;font-weight:bold;display:none;cursor:pointer}
+.mode-box{background:#F8FAFC;border:2px solid #CBD5E1;padding:12px;border-radius:12px;margin-top:4px}
 .ws-open-btn{background:#8B5CF6;color:#fff;border:none;padding:11px 15px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:14px;width:100%;margin-top:4px}
 .prev-img{width:110px;height:75px;object-fit:cover;border-radius:10px;border:2px solid #CBD5E1;display:none;margin-top:5px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tb{background:#E0F2FE;color:#0369A1;border:none;padding:7px 13px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}.tb.on{background:#118AB2;color:#fff}
-.ctb{background:#FEF3C7;color:#92400E;border:none;padding:7px 13px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}.ctb.on{background:#F59E0B;color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tb{background:#E0F2FE;color:#0369A1;border:none;padding:7px 13px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}
+.tb.on{background:#118AB2;color:#fff}
+.ctb{background:#FEF3C7;color:#92400E;border:none;padding:7px 13px;border-radius:10px;font-weight:bold;cursor:pointer;font-size:13px}
+.ctb.on{background:#F59E0B;color:#fff}
 .li{display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;flex-wrap:wrap;gap:8px}
-.ap{background:#06D6A0;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}.ed{background:#FFD166;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}.rm{background:#EF476F;color:#fff;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}.sh{background:#38BDF8;color:#fff;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}
+.ap{background:#06D6A0;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}
+.ed{background:#FFD166;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}
+.rm{background:#EF476F;color:#fff;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}
+.sh{background:#38BDF8;color:#fff;border:none;padding:6px 11px;border-radius:6px;font-weight:bold;cursor:pointer}
 .bdg{padding:3px 7px;border-radius:6px;font-size:11px;font-weight:bold;margin-right:4px}
-
-/* Interactive Worksheet Builder Modal */
 .wsm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0F172A;z-index:1000;flex-direction:column}
 .wsh{background:#1E293B;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .ws-body{display:flex;flex:1;overflow:hidden;flex-wrap:wrap}
@@ -34,94 +47,117 @@ input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;border:2px solid 
 .ws-side{flex:1;min-width:290px;max-width:400px;background:#fff;padding:16px;overflow-y:auto;border-left:2px solid #CBD5E1}
 .b-save{background:#06D6A0;color:#0F172A;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
 .b-close{background:#EF476F;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
-
 .lm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,.6);z-index:999;justify-content:center;align-items:center}
-.lb{background:#fff;padding:24px;border-radius:22px;width:280px;text-align:center;border-top:6px solid #FF6B8B}.lbtns{display:flex;gap:10px;margin-top:16px}
-.yb{flex:1;background:#EF476F;color:#fff;border:none;padding:10px;border-radius:11px;font-weight:bold}.nb{flex:1;background:#E2E8F0;border:none;padding:10px;border-radius:11px;font-weight:bold}
+.lb{background:#fff;padding:24px;border-radius:22px;width:280px;text-align:center;border-top:6px solid #FF6B8B}
+.lbtns{display:flex;gap:10px;margin-top:16px}
+.yb{flex:1;background:#EF476F;color:#fff;border:none;padding:10px;border-radius:11px;font-weight:bold}
+.nb{flex:1;background:#E2E8F0;border:none;padding:10px;border-radius:11px;font-weight:bold}
 .toast{display:none;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.9);color:#fff;padding:10px 20px;border-radius:20px;font-size:14px;z-index:10001}
 </style>
 </head>
 <body>
 <header>
 <div class="hl"><img id="alg" class="nlg"><h2 style="margin:0;color:#fff;font-size:17px">SarKaSar Admin</h2></div>
-<div class="hbtns"><button class="pvb" onclick="location.href='dashboard.html?preview=1'">👁️ ကျောင်းသားမြင်ကွင်း ကြည့်ရန်</button><button class="ob" onclick="lm.style.display='flex'">ထွက်မည်</button></div>
+<div class="hbtns">
+<button class="pvb" onclick="location.href='dashboard.html?preview=1'">👁️ ကျောင်းသားမြင်ကွင်း ကြည့်ရန်</button>
+<button class="ob" onclick="lm.style.display='flex'">ထွက်မည်</button>
+</div>
 </header>
 <div class="wrap">
 <div class="box" id="fb"><h2 id="fh">➕ သင်ခန်းစာအသစ် တင်ရန်</h2>
-<label>၁။ အတန်း အမည် (စိတ်ကြိုက် ရိုက်ထည့်ပါ) *</label><input id="gr" list="g-hints" placeholder="ဥပမာ - Grade 1"><datalist id="g-hints"><option value="Grade 1"><option value="Grade 2"><option value="Grade 3"><option value="Grade 4"><option value="Grade 5"></datalist>
+<label>၁။ အတန်း အမည် *</label><input id="gr" list="g-hints" placeholder="ဥပမာ - Grade 1">
+<datalist id="g-hints"><option value="Grade 1"><option value="Grade 2"><option value="Grade 3"><option value="Grade 4"><option value="Grade 5"></datalist>
 <label>၂။ ဘာသာရပ် အမည် *</label><input id="sb" placeholder="ဥပမာ - မြန်မာစာ, အင်္ဂလိပ်စာ">
-<label>၃။ Unit / အခန်း အမည် *</label><input id="un" class="hi" placeholder="ဥပမာ - Unit 1 (သို့မဟုတ်) အခန်း (၁)">
-<label>၄။ Lesson / သင်ခန်းစာခွဲ အမည် *</label><input id="ch" class="hi" placeholder="ဥပမာ - Lesson 1 (အ အာ အား)">
+<label>၃။ Unit / အခန်း အမည် *</label><input id="un" class="hi" placeholder="ဥပမာ - Unit 1">
+<label>၄။ Lesson / သင်ခန်းစာခွဲ အမည် *</label><input id="ch" class="hi" placeholder="ဥပမာ - Lesson 1">
 <label>၅။ ဂိမ်း / စာအုပ် / Worksheet ခေါင်းစဉ်အမည် *</label><input id="tl" placeholder="ဥပမာ - Flash Card ကြည့်မယ်">
-<label>၆။ 📖 လေ့လာရန် စာအုပ် (PDF / Canva / Google Drive Link)</label><input id="pu" placeholder="Canva Public View Link သို့မဟုတ် Google Drive Link">
+
+<label>၆။ 📖 လေ့လာရန် စာအုပ် (စာသား + ImgBB ပုံ + Canva Embed တွဲသုံးနိုင်သည်)</label>
+<div class="mode-box">
+  <select id="bookMode" onchange="toggleBookMode()">
+    <option value="none">-- စာအုပ် မထည့်သေးပါ --</option>
+    <option value="inapp">📝 App ထဲတွင် တိုက်ရိုက်ဖတ်ရန် (စာသား + ImgBB + Canva Embed)</option>
+    <option value="link">🔗 ပြင်ပ PDF / Drive Link တစ်ခုတည်း ထည့်ရန်</option>
+  </select>
+  <div id="bookInApp" style="display:none">
+    <input id="bImgUrl" placeholder="၁။ သင်ခန်းစာပုံ ImgBB Link (မထည့်လည်းရသည်)">
+    <input id="bCanva" placeholder="၂။ Canva Embed Code သို့မဟုတ် Canva View Link (မထည့်လည်းရသည်)">
+    <textarea id="bText" rows="5" placeholder="၃။ သင်ခန်းစာ စာသားများကို ရေးပါ / AI မှ ကူးထည့်ပါ..."></textarea>
+  </div>
+  <div id="bookLink" style="display:none">
+    <input id="pu" placeholder="PDF သို့မဟုတ် Google Drive Link">
+  </div>
+</div>
+
 <label>၇။ 🎮 Game Link (Wordwall Link သို့မဟုတ် Embed Code)</label><input id="gu" placeholder="Wordwall Link သို့မဟုတ် Embed Code">
-<label>၈။ 📄 Live Worksheet (ကိုယ်ပိုင် Canva Worksheet သို့မဟုတ် Link)</label>
-<button type="button" class="ws-open-btn" onclick="openWsBuilder()">🎨 Canva ပုံဖြင့် Interactive Worksheet တည်ဆောက်မည် / ပြင်မည် (<span id="wsStatus">မရှိသေးပါ</span>)</button>
-<input id="wu" placeholder="ပြင်ပ Liveworksheets Link သုံးလိုပါက ဤနေရာတွင် ထည့်ပါ" style="margin-top:8px">
-<label>၉။ မျက်နှာဖုံးပုံ နေရာ (မထည့်ပါက ဆရာမပုံ အလိုအလျောက် ပေါ်ပါမည်)</label><input type="file" id="cfile" accept="image/*" onchange="handleImg(this)"><img id="pimg" class="prev-img">
+
+<label>၈။ 📄 Live Worksheet (Worksheet Note + AI မေးခွန်း Text + Canva ပုံ)</label>
+<div class="mode-box">
+  <select id="wsMode" onchange="toggleWsMode()">
+    <option value="none">-- Worksheet မထည့်သေးပါ --</option>
+    <option value="smart">⚡ AI မေးခွန်း Text အမြန်ထည့်မည် (Fun Card ဒီဇိုင်း)</option>
+    <option value="canva">🎨 Canva ပုံပေါ်တွင် အဖြေကွက် ဆွဲချဖန်တီးမည်</option>
+    <option value="link">🔗 ပြင်ပ Liveworksheets Link ထည့်မည်</option>
+  </select>
+  <div id="wsNoteField" style="display:none;margin-top:6px">
+    <textarea id="wsNoteTxt" rows="2" placeholder="📌 Worksheet Note (မေးခွန်းမဖြေခင် ကလေးများ ဖတ်ရန် မှတ်စု/သဒ္ဒါရှင်းလင်းချက် - Optional)"></textarea>
+  </div>
+  <div id="wsSmartBox" style="display:none">
+    <div style="font-size:12px;color:#0369A1;background:#E0F2FE;padding:8px;border-radius:8px;margin-bottom:6px;line-height:1.5">
+      💡 <strong>AI မေးခွန်း Format:</strong> တစ်ကြောင်းလျှင် မေးခွန်းတစ်ခု ရေးပါ။<br>
+      • ကွက်လပ်ဖြည့်: <code>မောင်မောင် [ကျောင်း] သွားသည်။</code><br>
+      • ရွေးချယ်စရာ: <code>မြို့တော်မှာ (ရန်ကုန် | *နေပြည်တော်) ဖြစ်သည်။</code><br>
+      • လိုင်းဆွဲတွဲရန်: <code>ကြောင် = မြောင်</code><br>
+      • ရှင်းလင်းချက်: နောက်ဆုံးတွင် <code>// ရှင်းလင်းချက်</code> ထည့်ပါ။
+    </div>
+    <input id="smartBgUrl" placeholder="ခေါင်းစဉ်/နောက်ခံပုံ ImgBB Link (Optional)">
+    <select id="smartFillType">
+      <option value="word">🔤 Word Box မှ နှိပ်ထည့်ပုံစံ</option>
+      <option value="text">✍️ ကီးဘုတ်ဖြင့် စာရိုက်ဖြေပုံစံ</option>
+    </select>
+    <textarea id="smartTxt" rows="6" placeholder="AI ထုတ်ပေးထားသော မေးခွန်းများကို ဤနေရာတွင် Paste ထည့်ပါ..."></textarea>
+  </div>
+  <div id="wsCanvaBox" style="display:none">
+    <button type="button" class="ws-open-btn" onclick="openWsBuilder()">🎨 Canva ပုံတင်ပြီး အကွက်ချမည် (<span id="wsStatus">မရှိသေးပါ</span>)</button>
+  </div>
+  <div id="wsLinkBox" style="display:none">
+    <input id="wu" placeholder="Liveworksheets Link ထည့်ပါ">
+  </div>
+</div>
+
+<label>၉။ မျက်နှာဖုံးပုံ နေရာ (မထည့်ပါက ဆရာမပုံ အလိုအလျောက် ပေါ်ပါမည်)</label>
+<input type="file" id="cfile" accept="image/*" onchange="handleImg(this)"><img id="pimg" class="prev-img">
 <div class="row"><button id="svb" class="ab" onclick="sv()">သင်ခန်းစာ တင်မည်</button><button id="cnb" class="cb" onclick="cn()">မပြင်တော့ပါ</button></div>
 </div>
 <div class="box"><h2>👨‍🎓 ကျောင်းသားစာရင်း</h2><div id="sl">ဖတ်နေပါသည်...</div></div>
-<div class="box"><h2>📚 တင်ပြီးသား သင်ခန်းစာများ (အတန်း ▸ ဘာသာရပ် ▸ Unit ▸ Lesson)</h2>
+<div class="box"><h2>📚 တင်ပြီးသား သင်ခန်းစာများ</h2>
 <div class="tabs" id="gt"></div><div class="tabs" id="st"></div><div class="tabs" id="ut"></div><div class="tabs" id="ct"></div><div id="ll">ဖတ်နေပါသည်...</div></div>
 </div>
-
-<!-- Interactive Worksheet Builder Modal -->
 <div id="wsm" class="wsm">
   <div class="wsh">
-    <span style="font-weight:bold;color:#FFD166">🎨 Interactive Worksheet Builder (Canva ပုံပေါ်တွင် အကွက်ဆွဲပါ)</span>
-    <div style="display:flex;gap:8px">
-      <button class="b-save" onclick="saveWsBuilder()">✅ အတည်ပြုသိမ်းမည်</button>
-      <button class="b-close" onclick="wsm.style.display='none'">✖ ပိတ်မည်</button>
-    </div>
+    <span style="font-weight:bold;color:#FFD166">🎨 Canva Worksheet Builder</span>
+    <div style="display:flex;gap:8px"><button class="b-save" onclick="saveWsBuilder()">✅ အတည်ပြုသိမ်းမည်</button><button class="b-close" onclick="wsm.style.display='none'">✖ ပိတ်မည်</button></div>
   </div>
   <div class="ws-body">
-    <div class="ws-canvas-area">
-      <div id="cWrap" class="canvas-wrap" onmousedown="startDraw(event)" onmousemove="moveDraw(event)" onmouseup="endDraw(event)" ontouchstart="startDraw(event)" ontouchmove="moveDraw(event)" ontouchend="endDraw(event)">
-        <img id="wsBgImg" src="" alt="Canva Worksheet">
-        <div id="boxesLayer"></div>
-      </div>
-    </div>
+    <div class="ws-canvas-area"><div id="cWrap" class="canvas-wrap" onmousedown="startDraw(event)" onmousemove="moveDraw(event)" onmouseup="endDraw(event)" ontouchstart="startDraw(event)" ontouchmove="moveDraw(event)" ontouchend="endDraw(event)"><img id="wsBgImg" src="" alt="Canva Worksheet"><div id="boxesLayer"></div></div></div>
     <div class="ws-side">
       <h3 style="margin:0 0 8px;color:#118AB2;font-size:16px">၁။ Canva Worksheet ပုံထည့်ရန်</h3>
-      <label>ပုံဖိုင် ရွေးရန် (ဖုန်း/ကွန်ပျူတာမှ):</label>
-      <input type="file" accept="image/*" onchange="loadWsBgFile(this)">
-      <label>သို့မဟုတ် ImgBB Image Link ထည့်ရန်:</label>
-      <input id="wsImgUrl" placeholder="https://ibb.co..." onchange="loadWsBgUrl(this.value)">
-      
+      <label>ပုံဖိုင် ရွေးရန်:</label><input type="file" accept="image/*" onchange="loadWsBgFile(this)">
+      <label>သို့မဟုတ် ImgBB Image Link:</label><input id="wsImgUrl" placeholder="https://ibb.co..." onchange="loadWsBgUrl(this.value)">
       <hr style="border:1px solid #eee;margin:12px 0">
       <h3 style="margin:0 0 8px;color:#118AB2;font-size:16px">၂။ ရွေးချယ်ထားသော အကွက် ပြင်ဆင်ရန်</h3>
-      <p style="font-size:12px;color:#64748B;margin:0 0 8px">💡 ဘယ်ဘက်ပုံပေါ်တွင် လက်/မောက်စ်ဖြင့် ဖိဆွဲပြီး အကွက်အသစ် ဖန်တီးပါ။</p>
-      
       <div id="boxEditor" style="display:none;background:#F8FAFC;padding:12px;border-radius:12px;border:2px solid #CBD5E1">
         <label style="margin-top:0">မေးခွန်း အမျိုးအစား:</label>
-        <select id="bType" onchange="updateBoxProp()">
-          <option value="text">✍️ စာရိုက်ဖြေခြင်း (Text Input)</option>
-          <option value="select">🔽 ရွေးချယ်စရာ (Dropdown Select)</option>
-          <option value="word">🔤 Word Box မှ နှိပ်ထည့်ခြင်း (Tap-to-Fill)</option>
-          <option value="match">🔗 လိုင်းဆွဲတွဲခြင်း (Matching Pair)</option>
-          <option value="tick">☑️ အမှန်ခြစ် ရွေးခြင်း (Checkbox)</option>
-        </select>
-        
-        <div id="optField" style="display:none">
-          <label>Dropdown ရွေးချယ်စရာများ (ကော်မာ , ခံရေးပါ):</label>
-          <input id="bOpts" placeholder="ဥပမာ - က, ခ, ဂ" onchange="updateBoxProp()">
-        </div>
-
-        <label id="ansLabel">အဖြေမှန် (သို့မဟုတ်) တွဲရမည့် နံပါတ်:</label>
-        <input id="bAns" placeholder="အဖြေမှန် ရိုက်ထည့်ပါ" oninput="updateBoxProp()">
-        <small id="typeHint" style="color:#0369A1;display:block;margin-bottom:6px;font-size:12px"></small>
-
-        <label>💡 ရှင်းလင်းချက် (ကျောင်းသား နှိပ်ကြည့်လျှင် ပေါ်မည့်စာ):</label>
-        <textarea id="bExp" rows="2" placeholder="ဥပမာ - ဤနေရာတွင် နာမ်စားဖြစ်သောကြောင့်..." oninput="updateBoxProp()"></textarea>
-        
+        <select id="bType" onchange="updateBoxProp()"><option value="text">✍️ စာရိုက်ဖြေခြင်း</option><option value="select">🔽 ရွေးချယ်စရာ (Dropdown)</option><option value="word">🔤 Word Box မှ နှိပ်ထည့်ခြင်း</option><option value="match">🔗 လိုင်းဆွဲတွဲခြင်း</option><option value="tick">☑️ အမှန်ခြစ် ရွေးခြင်း</option></select>
+        <div id="optField" style="display:none"><label>Dropdown ရွေးချယ်စရာများ (ကော်မာ , ခံရေးပါ):</label><input id="bOpts" onchange="updateBoxProp()"></div>
+        <label>အဖြေမှန် (သို့) တွဲရမည့် နံပါတ်:</label><input id="bAns" oninput="updateBoxProp()">
+        <label>💡 ရှင်းလင်းချက်:</label><textarea id="bExp" rows="2" oninput="updateBoxProp()"></textarea>
         <button type="button" onclick="deleteSelectedBox()" style="background:#EF476F;color:#fff;border:none;padding:8px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:6px">🗑️ ဤအကွက်ကို ဖျက်မည်</button>
       </div>
       <div id="noBoxMsg" style="text-align:center;color:#94A3B8;padding:20px;font-size:13px">ပုံပေါ်တွင် အကွက်တစ်ခု ဆွဲပါ သို့မဟုတ် ရှိပြီးသား အကွက်ကို နှိပ်ပါ</div>
     </div>
   </div>
 </div>
-
 <div id="lm" class="lm"><div class="lb"><h3 style="margin:0 0 8px">ထွက်မှာ သေချာပြီလား?</h3><div class="lbtns"><button class="yb" onclick="lo()">Yes</button><button class="nb" onclick="lm.style.display='none'">No</button></div></div></div>
 <div id="tst" class="toast">ထွက်ရန် နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ</div>
 <script>
@@ -130,138 +166,95 @@ const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='http
 let auth,db,eid=null,mp={},bk=0,imgData="",all=[],fG="",fS="",fU="",fC="";
 let wsData={bg:"",boxes:[]},selIdx=-1,isDrawing=false,sx=0,sy=0,tempBox=null;
 
+function toggleBookMode(){const m=bookMode.value;bookInApp.style.display=m==='inapp'?'block':'none';bookLink.style.display=m==='link'?'block':'none';}
+function toggleWsMode(){const m=wsMode.value;wsSmartBox.style.display=m==='smart'?'block':'none';wsCanvaBox.style.display=m==='canva'?'block':'none';wsLinkBox.style.display=m==='link'?'block':'none';wsNoteField.style.display=(m==='smart'||m==='canva')?'block':'none';}
+
 history.pushState(null,null,location.href);
 window.onpopstate=()=>{if(wsm.style.display==="flex"){wsm.style.display="none";history.pushState(null,null,location.href);return;}const n=Date.now();if(n-bk<2000)history.back();else{bk=n;tst.style.display="block";setTimeout(()=>tst.style.display="none",2000);history.pushState(null,null,location.href);}};
-(async()=>{await ld('firebase-app-compat.js');await ld('firebase-auth-compat.js');await ld('firebase-firestore-compat.js');firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});auth=firebase.auth();db=firebase.firestore();
-auth.onAuthStateChanged(async u=>{if(!u)return location.href="index.html";const d=await db.collection("users").doc(u.uid).get();if(!d.exists||d.data().role!=="admin")location.href="dashboard.html";else{ls();la();}});})();
+(async()=>{
+  await ld('firebase-app-compat.js');await ld('firebase-auth-compat.js');await ld('firebase-firestore-compat.js');
+  firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});
+  auth=firebase.auth();db=firebase.firestore();
+  auth.onAuthStateChanged(async u=>{
+    if(!u)return location.href="index.html";
+    const d=await db.collection("users").doc(u.uid).get();
+    if(!d.exists||d.data().role!=="admin")location.href="dashboard.html";else{ls();la();}
+  });
+})();
 
 function handleImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=450;let w=im.width,h=im.height;if(w>m){h*=m/w;w=m;}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);imgData=c.toDataURL('image/jpeg',0.72);pimg.src=imgData;pimg.style.display="block";};im.src=e.target.result;};r.readAsDataURL(f);}
-
-/* Worksheet Builder Functions */
-function openWsBuilder(){
-  wsm.style.display="flex";
-  wsBgImg.src=wsData.bg||"";
-  wsImgUrl.value=wsData.bg&&wsData.bg.startsWith("http")?wsData.bg:"";
-  selIdx=-1;renderBoxes();syncEditor();
-}
-function loadWsBgFile(inp){
-  const f=inp.files[0];if(!f)return;
-  const r=new FileReader();r.onload=e=>{
-    const im=new Image();im.onload=()=>{
-      const c=document.createElement('canvas'),m=1000;let w=im.width,h=im.height;
-      if(w>m){h*=m/w;w=m;}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
-      wsData.bg=c.toDataURL('image/jpeg',0.82);wsBgImg.src=wsData.bg;
-    };im.src=e.target.result;
-  };r.readAsDataURL(f);
-}
+function openWsBuilder(){wsm.style.display="flex";wsBgImg.src=wsData.bg||"";wsImgUrl.value=wsData.bg&&wsData.bg.startsWith("http")?wsData.bg:"";selIdx=-1;renderBoxes();syncEditor();}
+function loadWsBgFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),m=1000;let w=im.width,h=im.height;if(w>m){h*=m/w;w=m;}c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);wsData.bg=c.toDataURL('image/jpeg',0.82);wsBgImg.src=wsData.bg;};im.src=e.target.result;};r.readAsDataURL(f);}
 function loadWsBgUrl(u){wsData.bg=u.trim();wsBgImg.src=wsData.bg;}
-function getCoords(e){
-  const rect=cWrap.getBoundingClientRect();
-  const cx=e.touches?e.touches[0].clientX:e.clientX;
-  const cy=e.touches?e.touches[0].clientY:e.clientY;
-  return {x:((cx-rect.left)/rect.width)*100, y:((cy-rect.top)/rect.height)*100};
-}
-function startDraw(e){
-  if(e.target.classList.contains('q-box'))return;
-  if(!wsData.bg)return alert("Canva ပုံ အရင်ထည့်ပေးပါရှင်");
-  isDrawing=true;const p=getCoords(e);sx=p.x;sy=p.y;
-  tempBox=document.createElement('div');tempBox.className='q-box sel';
-  tempBox.style.left=sx+'%';tempBox.style.top=sy+'%';
-  boxesLayer.appendChild(tempBox);
-}
-function moveDraw(e){
-  if(!isDrawing||!tempBox)return;
-  const p=getCoords(e);
-  const x=Math.min(sx,p.x),y=Math.min(sy,p.y),w=Math.abs(p.x-sx),h=Math.abs(p.y-sy);
-  tempBox.style.left=x+'%';tempBox.style.top=y+'%';tempBox.style.width=w+'%';tempBox.style.height=h+'%';
-}
-function endDraw(e){
-  if(!isDrawing)return;isDrawing=false;
-  if(tempBox){
-    const w=parseFloat(tempBox.style.width)||0,h=parseFloat(tempBox.style.height)||0;
-    const x=parseFloat(tempBox.style.left)||0,y=parseFloat(tempBox.style.top)||0;
-    tempBox.remove();tempBox=null;
-    if(w>1.5&&h>1.5){
-      wsData.boxes.push({x:+x.toFixed(2),y:+y.toFixed(2),w:+w.toFixed(2),h:+h.toFixed(2),type:'text',ans:'',opts:'',exp:''});
-      selIdx=wsData.boxes.length-1;renderBoxes();syncEditor();
-    }
-  }
-}
-function renderBoxes(){
-  boxesLayer.innerHTML=wsData.boxes.map((b,i)=>{
-    const ico={text:'✍️',select:'🔽',word:'🔤',match:'🔗',tick:'☑️'}[b.type]||'❓';
-    return `<div class="q-box ${i===selIdx?'sel':''}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%" onclick="event.stopPropagation();selIdx=${i};renderBoxes();syncEditor()">${ico}${i+1}</div>`;
-  }).join('');
-}
-function syncEditor(){
-  if(selIdx<0||!wsData.boxes[selIdx]){boxEditor.style.display="none";noBoxMsg.style.display="block";return;}
-  boxEditor.style.display="block";noBoxMsg.style.display="none";
-  const b=wsData.boxes[selIdx];
-  bType.value=b.type;bAns.value=b.ans;bOpts.value=b.opts||'';bExp.value=b.exp||'';
-  optField.style.display=b.type==='select'?'block':'none';
-  const hints={
-    text:'ကျောင်းသား ရိုက်ထည့်ရမည့် အဖြေစာသားအမှန်ကို ရေးပါ။',
-    select:'အပေါ်မှ ရွေးချယ်စရာများထဲမှ အဖြေမှန် တစ်ခုကို အတိအကျ ရေးပါ။',
-    word:'အပေါ် Word Box တွင် ပေါ်မည့် စကားလုံးအမှန်ကို ရေးပါ။',
-    match:'တွဲရမည့် အစုံ (၂) ခုလုံးတွင် တူညီသော နံပါတ် (ဥပမာ - 1) ထည့်ပါ။',
-    tick:'မှန်ကန်သော အကွက်ဖြစ်လျှင် yes ဟုရေးပါ (မှားလျှင် no ရေးပါ)။'
-  };
-  typeHint.innerText=hints[b.type]||'';
-}
-function updateBoxProp(){
-  if(selIdx<0)return;
-  const b=wsData.boxes[selIdx];
-  b.type=bType.value;b.ans=bAns.value;b.opts=bOpts.value;b.exp=bExp.value;
-  optField.style.display=b.type==='select'?'block':'none';
-  renderBoxes();syncEditor();
-}
-function deleteSelectedBox(){
-  if(selIdx<0)return;
-  wsData.boxes.splice(selIdx,1);selIdx=-1;renderBoxes();syncEditor();
-}
-function saveWsBuilder(){
-  updateWsBadge();wsm.style.display="none";
-}
-function updateWsBadge(){
-  wsStatus.innerText=wsData.bg&&wsData.boxes.length?`အကွက် ${wsData.boxes.length} ခု အသင့်ဖြစ်ပါပြီ ✅`:'မရှိသေးပါ';
-}
+function getCoords(e){const rect=cWrap.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;return {x:((cx-rect.left)/rect.width)*100,y:((cy-rect.top)/rect.height)*100};}
+function startDraw(e){if(e.target.classList.contains('q-box'))return;if(!wsData.bg)return alert("Canva ပုံ အရင်ထည့်ပေးပါရှင်");isDrawing=true;const p=getCoords(e);sx=p.x;sy=p.y;tempBox=document.createElement('div');tempBox.className='q-box sel';tempBox.style.left=sx+'%';tempBox.style.top=sy+'%';boxesLayer.appendChild(tempBox);}
+function moveDraw(e){if(!isDrawing||!tempBox)return;const p=getCoords(e),x=Math.min(sx,p.x),y=Math.min(sy,p.y),w=Math.abs(p.x-sx),h=Math.abs(p.y-sy);tempBox.style.left=x+'%';tempBox.style.top=y+'%';tempBox.style.width=w+'%';tempBox.style.height=h+'%';}
+function endDraw(e){if(!isDrawing)return;isDrawing=false;if(tempBox){const w=parseFloat(tempBox.style.width)||0,h=parseFloat(tempBox.style.height)||0,x=parseFloat(tempBox.style.left)||0,y=parseFloat(tempBox.style.top)||0;tempBox.remove();tempBox=null;if(w>1.5&&h>1.5){wsData.boxes.push({x:+x.toFixed(2),y:+y.toFixed(2),w:+w.toFixed(2),h:+h.toFixed(2),type:'text',ans:'',opts:'',exp:''});selIdx=wsData.boxes.length-1;renderBoxes();syncEditor();}}}
+function renderBoxes(){boxesLayer.innerHTML=wsData.boxes.map((b,i)=>{const ico={text:'✍️',select:'🔽',word:'🔤',match:'🔗',tick:'☑️'}[b.type]||'❓';return `<div class="q-box ${i===selIdx?'sel':''}" style="left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%" onclick="event.stopPropagation();selIdx=${i};renderBoxes();syncEditor()">${ico}${i+1}</div>`;}).join('');}
+function syncEditor(){if(selIdx<0||!wsData.boxes[selIdx]){boxEditor.style.display="none";noBoxMsg.style.display="block";return;}boxEditor.style.display="block";noBoxMsg.style.display="none";const b=wsData.boxes[selIdx];bType.value=b.type;bAns.value=b.ans;bOpts.value=b.opts||'';bExp.value=b.exp||'';optField.style.display=b.type==='select'?'block':'none';}
+function updateBoxProp(){if(selIdx<0)return;const b=wsData.boxes[selIdx];b.type=bType.value;b.ans=bAns.value;b.opts=bOpts.value;b.exp=bExp.value;optField.style.display=b.type==='select'?'block':'none';renderBoxes();}
+function deleteSelectedBox(){if(selIdx<0)return;wsData.boxes.splice(selIdx,1);selIdx=-1;renderBoxes();syncEditor();}
+function saveWsBuilder(){updateWsBadge();wsm.style.display="none";}
+function updateWsBadge(){wsStatus.innerText=wsData.bg&&wsData.boxes.length?`အကွက် ${wsData.boxes.length} ခု အသင့်ဖြစ်ပါပြီ ✅`:'မရှိသေးပါ';}
 
-/* Student & Lesson Management */
 async function ls(){const s=await db.collection("users").get();let h="";s.forEach(d=>{const u=d.data();if(u.role==="student")h+=`<div class="li"><div><strong>${u.name}</strong> (${u.grade}) - <small>${u.email}</small> [${u.status}]</div><div>${u.status!=='approved'?`<button class="ap" onclick="cs('${d.id}','approved')">Approve</button> `:''}<button class="rm" onclick="delU('${d.id}','${u.name}')">Remove</button></div></div>`;});sl.innerHTML=h||"<p>မရှိသေးပါ။</p>";}
 async function cs(id,st){await db.collection("users").doc(id).update({status:st});ls();}
 async function delU(id,nm){if(confirm(nm+" ကို အပြီးတိုင် ဖျက်မှာ သေချာပါသလား?")){await db.collection("users").doc(id).delete();ls();}}
 
 async function sv(){
-const grade=gr.value.trim(),subject=sb.value.trim(),unit=un.value.trim()||"Unit 1",chapter=ch.value.trim()||"Lesson 1",title=tl.value.trim();let rg=gu.value.trim();
-if(!grade||!subject||!title)return alert("အတန်း၊ ဘာသာရပ်နှင့် ခေါင်းစဉ်အမည် ထည့်ပါ");
-const gameUrl=rg.includes('src="')?rg.split('src="')[1].split('"')[0]:rg,pdfUrl=pu.value.trim(),worksheetUrl=wu.value.trim();
-const interactiveWs=(wsData.bg&&wsData.boxes.length)?wsData:null;
-const o={grade,subject,unit,chapter,title,gameUrl,pdfUrl,worksheetUrl,interactiveWs,coverUrl:imgData};
-if(eid){await db.collection("lessons").doc(eid).update(o);alert("ပြင်ပြီးပါပြီ!");cn();}else{o.createdAt=new Date();await db.collection("lessons").add(o);alert("တင်ပြီးပါပြီ!");clr();}
-fG=grade;fS=subject;fU=unit;fC=chapter;la();
+  const grade=gr.value.trim(),subject=sb.value.trim(),unit=un.value.trim()||"Unit 1",chapter=ch.value.trim()||"Lesson 1",title=tl.value.trim();
+  if(!grade||!subject||!title)return alert("အတန်း၊ ဘာသာရပ်နှင့် ခေါင်းစဉ်အမည် ထည့်ပါ");
+  let rg=gu.value.trim();
+  const gameUrl=rg.includes('src="')?rg.split('src="')[1].split('"')[0]:rg;
+  const bm=bookMode.value;
+  const pdfUrl=bm==='link'?pu.value.trim():"";
+  let rc=bCanva.value.trim();
+  const canvaUrl=rc.includes('src="')?rc.split('src="')[1].split('"')[0]:rc;
+  const lessonContent=(bm==='inapp'&&(bText.value.trim()||bImgUrl.value.trim()||canvaUrl))?{img:bImgUrl.value.trim(),canva:canvaUrl,text:bText.value.trim()}:null;
+  const wm=wsMode.value,wsNote=wsNoteTxt.value.trim();
+  const worksheetUrl=wm==='link'?wu.value.trim():"";
+  const interactiveWs=(wm==='canva'&&wsData.bg&&wsData.boxes.length)?{...wsData,note:wsNote}:null;
+  const smartWs=(wm==='smart'&&smartTxt.value.trim())?{raw:smartTxt.value.trim(),fillType:smartFillType.value,bg:smartBgUrl.value.trim(),note:wsNote}:null;
+  const o={grade,subject,unit,chapter,title,gameUrl,pdfUrl,lessonContent,worksheetUrl,interactiveWs,smartWs,coverUrl:imgData};
+  if(eid){await db.collection("lessons").doc(eid).update(o);alert("ပြင်ပြီးပါပြီ!");cn();}
+  else{o.createdAt=new Date();await db.collection("lessons").add(o);alert("တင်ပြီးပါပြီ!");clr();}
+  fG=grade;fS=subject;fU=unit;fC=chapter;la();
 }
-function ed(id){const l=mp[id];if(!l)return;eid=id;gr.value=l.grade||"";sb.value=l.subject||"";un.value=l.unit||"Unit 1";ch.value=l.chapter||"";tl.value=l.title||"";gu.value=l.gameUrl||"";pu.value=l.pdfUrl||"";wu.value=l.worksheetUrl||"";wsData=l.interactiveWs?JSON.parse(JSON.stringify(l.interactiveWs)):{bg:"",boxes:[]};updateWsBadge();imgData=l.coverUrl||"";if(imgData){pimg.src=imgData;pimg.style.display="block";}else pimg.style.display="none";fh.innerText="✏️ ပြင်ဆင်နေပါသည်";svb.innerText="ပြင်ဆင်မှု သိမ်းမည်";svb.style.background="#FFD166";cnb.style.display="block";fb.scrollIntoView({behavior:"smooth"});}
+function ed(id){
+  const l=mp[id];if(!l)return;eid=id;gr.value=l.grade||"";sb.value=l.subject||"";un.value=l.unit||"Unit 1";ch.value=l.chapter||"";tl.value=l.title||"";gu.value=l.gameUrl||"";
+  if(l.lessonContent){bookMode.value='inapp';bImgUrl.value=l.lessonContent.img||'';bCanva.value=l.lessonContent.canva||'';bText.value=l.lessonContent.text||'';}
+  else if(l.pdfUrl){bookMode.value='link';pu.value=l.pdfUrl;}
+  else bookMode.value='none';
+  toggleBookMode();
+  if(l.smartWs){wsMode.value='smart';smartTxt.value=l.smartWs.raw||'';smartFillType.value=l.smartWs.fillType||'word';smartBgUrl.value=l.smartWs.bg||'';wsNoteTxt.value=l.smartWs.note||'';}
+  else if(l.interactiveWs){wsMode.value='canva';wsData=JSON.parse(JSON.stringify(l.interactiveWs));wsNoteTxt.value=l.interactiveWs.note||'';updateWsBadge();}
+  else if(l.worksheetUrl){wsMode.value='link';wu.value=l.worksheetUrl;}
+  else wsMode.value='none';
+  toggleWsMode();
+  imgData=l.coverUrl||"";if(imgData){pimg.src=imgData;pimg.style.display="block";}else pimg.style.display="none";
+  fh.innerText="✏️ ပြင်ဆင်နေပါသည်";svb.innerText="ပြင်ဆင်မှု သိမ်းမည်";svb.style.background="#FFD166";cnb.style.display="block";fb.scrollIntoView({behavior:"smooth"});
+}
 function cn(){eid=null;clr();fh.innerText="➕ သင်ခန်းစာအသစ် တင်ရန်";svb.innerText="သင်ခန်းစာ တင်မည်";svb.style.background="#06D6A0";cnb.style.display="none";}
-function clr(){["tl","gu","pu","wu","cfile"].forEach(i=>document.getElementById(i).value="");imgData="";pimg.style.display="none";wsData={bg:"",boxes:[]};updateWsBadge();}
+function clr(){["tl","gu","pu","wu","cfile","bImgUrl","bCanva","bText","smartTxt","smartBgUrl","wsNoteTxt"].forEach(i=>document.getElementById(i).value="");bookMode.value="none";wsMode.value="none";toggleBookMode();toggleWsMode();imgData="";pimg.style.display="none";wsData={bg:"",boxes:[]};updateWsBadge();}
 
 async function la(){const s=await db.collection("lessons").get();mp={};all=[];s.forEach(d=>{const l=d.data();mp[d.id]=l;all.push({id:d.id,...l});});renderAdminTree();}
 function renderAdminTree(){
-if(!all.length){gt.innerHTML="";st.innerHTML="";ut.innerHTML="";ct.innerHTML="";ll.innerHTML="<p>သင်ခန်းစာ မရှိသေးပါ။</p>";return;}
-const gs=[...new Set(all.map(x=>x.grade))];if(!fG||!gs.includes(fG))fG=gs[0];
-gt.innerHTML=gs.map(g=>`<button class="tb ${g===fG?'on':''}" onclick="fG='${g}';fS='';fU='';fC='';renderAdminTree()">🎒 ${g}</button>`).join('');
-const byG=all.filter(x=>x.grade===fG);const ss=[...new Set(byG.map(x=>x.subject))];if(!fS||!ss.includes(fS))fS=ss[0];
-st.innerHTML=ss.map(s=>`<button class="tb ${s===fS?'on':''}" onclick="fS='${s}';fU='';fC='';renderAdminTree()">📘 ${s}</button>`).join('');
-const byS=byG.filter(x=>x.subject===fS);const us=[...new Set(byS.map(x=>x.unit||"Unit 1"))];if(!fU||!us.includes(fU))fU=us[0];
-ut.innerHTML=us.map(u=>`<button class="ctb ${u===fU?'on':''}" onclick="fU='${u}';fC='';renderAdminTree()">📂 ${u}</button>`).join('');
-const byU=byS.filter(x=>(x.unit||"Unit 1")===fU);const cs=[...new Set(byU.map(x=>x.chapter||"Lesson 1"))];if(!fC||!cs.includes(fC))fC=cs[0];
-ct.innerHTML=cs.map(c=>`<button class="ctb ${c===fC?'on':''}" onclick="fC='${c}';renderAdminTree()">📖 ${c}</button>`).join('');
-const items=byU.filter(x=>(x.chapter||"Lesson 1")===fC);
-ll.innerHTML=items.map(l=>`<div class="li"><div><strong>${l.title}</strong><div style="margin-top:4px">${l.pdfUrl?'<span class="bdg" style="background:#FEF3C7;color:#92400E">📖 စာအုပ်</span>':''}${l.gameUrl?'<span class="bdg" style="background:#E0F2FE;color:#0369A1">🎮 Game</span>':''}${(l.worksheetUrl||l.interactiveWs)?'<span class="bdg" style="background:#DCFCE7;color:#15803D">📄 Worksheet</span>':''}</div></div><div>${l.interactiveWs?`<button class="sh" onclick="copyShare('${l.id}')">🔗 Share Link</button> `:''}<button class="ed" onclick="ed('${l.id}')">ပြင်မည်</button> <button class="rm" onclick="dl('${l.id}')">ဖျက်မည်</button></div></div>`).join('');
+  if(!all.length){gt.innerHTML="";st.innerHTML="";ut.innerHTML="";ct.innerHTML="";ll.innerHTML="<p>သင်ခန်းစာ မရှိသေးပါ။</p>";return;}
+  const gs=[...new Set(all.map(x=>x.grade))];if(!fG||!gs.includes(fG))fG=gs[0];
+  gt.innerHTML=gs.map(g=>`<button class="tb ${g===fG?'on':''}" onclick="fG='${g}';fS='';fU='';fC='';renderAdminTree()">🎒 ${g}</button>`).join('');
+  const byG=all.filter(x=>x.grade===fG);const ss=[...new Set(byG.map(x=>x.subject))];if(!fS||!ss.includes(fS))fS=ss[0];
+  st.innerHTML=ss.map(s=>`<button class="tb ${s===fS?'on':''}" onclick="fS='${s}';fU='';fC='';renderAdminTree()">📘 ${s}</button>`).join('');
+  const byS=byG.filter(x=>x.subject===fS);const us=[...new Set(byS.map(x=>x.unit||"Unit 1"))];if(!fU||!us.includes(fU))fU=us[0];
+  ut.innerHTML=us.map(u=>`<button class="ctb ${u===fU?'on':''}" onclick="fU='${u}';fC='';renderAdminTree()">📂 ${u}</button>`).join('');
+  const byU=byS.filter(x=>(x.unit||"Unit 1")===fU);const cs=[...new Set(byU.map(x=>x.chapter||"Lesson 1"))];if(!fC||!cs.includes(fC))fC=cs[0];
+  ct.innerHTML=cs.map(c=>`<button class="ctb ${c===fC?'on':''}" onclick="fC='${c}';renderAdminTree()">📖 ${c}</button>`).join('');
+  const items=byU.filter(x=>(x.chapter||"Lesson 1")===fC);
+  ll.innerHTML=items.map(l=>{
+    const hasBk=l.pdfUrl||l.lessonContent,hasWs=l.worksheetUrl||l.interactiveWs||l.smartWs,canShare=l.interactiveWs||l.smartWs;
+    return`<div class="li"><div><strong>${l.title}</strong><div style="margin-top:4px">${hasBk?'<span class="bdg" style="background:#FEF3C7;color:#92400E">📖 စာအုပ်</span>':''}${l.gameUrl?'<span class="bdg" style="background:#E0F2FE;color:#0369A1">🎮 Game</span>':''}${hasWs?'<span class="bdg" style="background:#DCFCE7;color:#15803D">📄 Worksheet</span>':''}</div></div><div>${canShare?`<button class="sh" onclick="copyShare('${l.id}')">🔗 Share Link</button> `:''}<button class="ed" onclick="ed('${l.id}')">ပြင်မည်</button> <button class="rm" onclick="dl('${l.id}')">ဖျက်မည်</button></div></div>`;
+  }).join('');
 }
-function copyShare(id){
-  const url=location.origin+location.pathname.replace('admin.html','play.html')+'?id='+id;
-  navigator.clipboard.writeText(url).then(()=>alert("အကောင့်မလိုဘဲ ဖြေနိုင်မည့် Share Link ကို ကူးယူပြီးပါပြီ:\n"+url));
-}
+function copyShare(id){const url=location.origin+location.pathname.replace('admin.html','play.html')+'?id='+id;navigator.clipboard.writeText(url).then(()=>alert("Share Link ကို ကူးယူပြီးပါပြီ:\n"+url));}
 async function dl(id){if(confirm("ဖျက်မှာ သေချာပါသလား?")){await db.collection("lessons").doc(id).delete();la();}}
 async function lo(){await auth.signOut();location.href="index.html";}
 </script>
