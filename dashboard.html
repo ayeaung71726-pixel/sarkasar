@@ -18,26 +18,22 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .info-bar{background:linear-gradient(135deg,#FFD166,#FF9E7D);padding:14px 18px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;box-shadow:0 4px 0 #F59E0B}
 .bdg{background:#fff;color:#1E293B;padding:5px 12px;border-radius:14px;font-weight:bold;font-size:13px}
 
-/* အပေါ်ဆုံး ဘာသာရပ် Bar */
 .top-nav{background:#fff;padding:12px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.05);margin-bottom:16px;text-align:center}
 .sub-row{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
 .sb-btn{border:none;padding:9px 15px;border-radius:15px;font-size:14px;cursor:pointer;font-weight:bold;background:#F1F5F9;color:#475569;border-bottom:4px solid #CBD5E1}
 .sb-btn.on{background:#118AB2;color:#fff;border-bottom-color:#0369A1}
 
-/* Unit နှင့် Lesson ရွေးချယ်ရန် ကတ်ပြားများ */
 .step-h{font-size:16px;color:#0F172A;margin:10px 0 12px;font-weight:bold}
 .back-btn{background:#fff;color:#118AB2;border:2px solid #BAE6FD;padding:8px 14px;border-radius:13px;font-weight:bold;cursor:pointer;margin-bottom:12px;display:inline-block;font-size:13px}
 .box-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
 .u-card{background:#fff;border-radius:20px;padding:18px;text-align:center;cursor:pointer;border:3px solid #BAE6FD;box-shadow:0 5px 0 #7DD3FC}
 .l-card{background:#fff;border-radius:20px;padding:18px;text-align:center;cursor:pointer;border:3px solid #FDE68A;box-shadow:0 5px 0 #FCD34D}
 
-/* ကတ် (၃) ခု သီးသန့် မျက်နှာပြင် (နှိပ်မှ အထဲဝင်မည်) */
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:10px}
 .cat-card{background:#fff;border-radius:22px;padding:22px 16px;text-align:center;cursor:pointer;border:3px solid #E2E8F0;box-shadow:0 6px 0 #CBD5E1;transition:.15s}
 .cat-card:hover{transform:translateY(-3px);border-color:#38BDF8}
 .cat-ico{font-size:44px;margin-bottom:8px}.cat-t{font-size:18px;font-weight:bold;color:#0F172A}.cat-c{font-size:13px;color:#64748B;margin-top:6px;font-weight:bold}
 
-/* ကတ်တစ်ခုချင်းစီ အတွင်းထဲမှ ဂိမ်း/စာအုပ်/Worksheet များ */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
 .card{position:relative;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 #CBD5E1;display:flex;flex-direction:column;border:3px solid #E2E8F0;text-align:center}
 .dn{position:absolute;top:10px;right:10px;background:#10B981;color:#fff;padding:4px 9px;border-radius:10px;font-size:11px;font-weight:bold}
@@ -46,6 +42,25 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .b-book{background:#FBBF24;color:#78350F;border-bottom:4px solid #D97706}
 .b-game{background:#38BDF8;color:#fff;border-bottom:4px solid #0284C7}
 .b-ws{background:#34D399;color:#064E3B;border-bottom:4px solid #059669}
+
+.wsp{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#F8FAFC;z-index:1000;flex-direction:column}
+.wsp-h{background:#118AB2;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.word-bank{background:#FFFBEB;border-bottom:2px solid #FDE68A;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wb-chip{background:#FFD166;color:#1E293B;padding:6px 14px;border-radius:12px;font-weight:bold;cursor:pointer;border:2px solid #F59E0B;font-size:14px}
+.wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;transform:scale(1.06)}
+.wsp-stage{flex:1;overflow:auto;padding:14px;display:flex;justify-content:center;align-items:flex-start}
+.ws-sheet{position:relative;display:inline-block;box-shadow:0 6px 20px rgba(0,0,0,.15);background:#fff}
+.ws-sheet img{display:block;max-width:100%;height:auto}
+.ws-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.ans-box{position:absolute;box-sizing:border-box;border:2px solid #38BDF8;background:rgba(255,255,255,0.88);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;color:#0F172A;cursor:pointer;overflow:hidden}
+.ans-box input,.ans-box select{width:100%;height:100%;border:none;background:transparent;text-align:center;font-weight:bold;font-size:14px;font-family:inherit;outline:none;padding:0 2px}
+.ans-box.ok{border:3px solid #10B981!important;background:rgba(209,250,229,0.92)!important;color:#065F46!important}
+.ans-box.bad{border:3px solid #EF476F!important;background:rgba(254,226,226,0.92)!important;color:#991B1B!important}
+.ans-box.msel{border:3px solid #F59E0B!important;background:rgba(254,243,199,0.95)!important}
+.wsp-f{background:#fff;padding:10px 16px;border-top:2px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chk-btn{background:#06D6A0;color:#064E3B;border:none;padding:10px 20px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.rst-btn{background:#E2E8F0;color:#334155;border:none;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer}
+.exp-pop{display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;padding:14px 18px;border-radius:16px;max-width:90%;width:420px;z-index:1005;box-shadow:0 10px 25px rgba(0,0,0,.3);border-left:6px solid #FFD166}
 
 .wait{background:#FFF3CD;border:2px dashed #FFD166;padding:30px;border-radius:20px;text-align:center;margin-top:40px}
 .gm,.lm{display:none;position:fixed;top:0;left:0;width:100%;height:100%;z-index:999}.gm{background:#0F172A;flex-direction:column}
@@ -67,6 +82,34 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 </header>
 <div class="wrap" id="mc"><p style="text-align:center">ပြင်ဆင်နေပါသည်...</p></div>
 <div id="gm" class="gm"><div class="mh"><span id="mt" style="color:#FFD166;font-weight:bold"></span><button class="xb" onclick="cg()">✖ ပိတ်မည်</button></div><iframe id="fr" class="fr" allowfullscreen></iframe></div>
+<div id="wsp" class="wsp">
+  <div class="wsp-h">
+    <span id="wspTitle" style="font-weight:bold;font-size:15px">📄 Live Worksheet</span>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="wsTimer" style="background:#0369A1;padding:4px 10px;border-radius:10px;font-weight:bold;font-size:13px">⏱️ 00:00</span>
+      <button class="xb" onclick="closeWs()">✖ ပိတ်မည်</button>
+    </div>
+  </div>
+  <div id="wordBank" class="word-bank" style="display:none"></div>
+  <div class="wsp-stage">
+    <div id="wsSheet" class="ws-sheet">
+      <img id="wspImg" src="" onload="drawMatchLines()">
+      <svg id="wsSvg" class="ws-svg"></svg>
+      <div id="wspBoxes"></div>
+    </div>
+  </div>
+  <div id="expPop" class="exp-pop" onclick="this.style.display='none'">
+    <div style="font-weight:bold;color:#FFD166;margin-bottom:4px">💡 ရှင်းလင်းချက် (နှိပ်၍ပိတ်ပါ)</div>
+    <div id="expText" style="font-size:14px;line-height:1.5"></div>
+  </div>
+  <div class="wsp-f">
+    <div id="wsScore" style="font-weight:bold;font-size:16px;color:#118AB2">ဖြေဆိုပြီးပါက Check Answers နှိပ်ပါ</div>
+    <div style="display:flex;gap:8px">
+      <button class="rst-btn" onclick="resetWs()">🔄 Reset</button>
+      <button class="chk-btn" onclick="checkWs()">✅ Check Answers</button>
+    </div>
+  </div>
+</div>
 <div id="lm" class="lm"><div class="lb"><h3 style="margin:0 0 8px">ထွက်မှာ သေချာပြီလား?</h3><div class="lbtns"><button class="yb" onclick="lo()">Yes</button><button class="nb" onclick="lm.style.display='none'">No</button></div></div></div>
 <div id="tst" class="toast">ထွက်ရန် နောက်တစ်ကြိမ် ထပ်နှိပ်ပါ</div>
 <script>
@@ -74,10 +117,11 @@ document.getElementById('dlg').src='https://i.ibb.'+'co/wNvyyh9X/IMG-20261221-13
 const DEF_TR='https://i.ibb.'+'co/fzLHQc6D/IMG-20261226-230457-645.jpg';
 const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='https://www.'+'gstatic'+'.com/firebasejs/10.7.1/'+n;s.onload=r;document.head.appendChild(s);});
 let auth,db,uid="",isAdm=false,sGr="",sNm="",all=[],done=[],cSub="",cUn="",cCh="",step="units",cCat="",sndOn=true,bk=0,allGrades=[];
+let curWs=null,curLessonId="",userAns={},selWord="",matchStart=-1,matchPairs=[],wsChecked=false,tSec=0,tInt=null;
 
-function beep(){if(!sndOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=580;g.gain.setValueAtTime(0.1,c.currentTime);o.start();o.stop(c.currentTime+0.08);}catch(e){}}
+function beep(f=580){if(!sndOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(0.1,c.currentTime);o.start();o.stop(c.currentTime+0.09);}catch(e){}}
 history.pushState(null,null,location.href);
-window.onpopstate=()=>{if(gm.style.display==="flex"){cg();history.pushState(null,null,location.href);return;}if(step!=="units"){beep();if(step==="items")step="cats";else if(step==="cats")step="lessons";else step="units";render();history.pushState(null,null,location.href);return;}const n=Date.now();if(n-bk<2000)history.back();else{bk=n;tst.style.display="block";setTimeout(()=>tst.style.display="none",2000);history.pushState(null,null,location.href);}};
+window.onpopstate=()=>{if(wsp.style.display==="flex"){closeWs();history.pushState(null,null,location.href);return;}if(gm.style.display==="flex"){cg();history.pushState(null,null,location.href);return;}if(step!=="units"){beep();if(step==="items")step="cats";else if(step==="cats")step="lessons";else step="units";render();history.pushState(null,null,location.href);return;}const n=Date.now();if(n-bk<2000)history.back();else{bk=n;tst.style.display="block";setTimeout(()=>tst.style.display="none",2000);history.pushState(null,null,location.href);}};
 
 (async()=>{await ld('firebase-app-compat.js');await ld('firebase-auth-compat.js');await ld('firebase-firestore-compat.js');firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});auth=firebase.auth();db=firebase.firestore();
 auth.onAuthStateChanged(async u=>{if(!u)return location.href="index.html";uid=u.uid;const d=await db.collection("users").doc(uid).get();if(!d.exists){await auth.signOut();return location.href="index.html";}const data=d.data();
@@ -90,7 +134,6 @@ async function ft(g){sGr=g;cSub="";cUn="";cCh="";step="units";const s=await db.c
 function render(){
 const pvHtml=isAdm?`<div class="pv-bar" style="display:flex">${allGrades.map(g=>`<button class="pvg ${g===sGr?'on':''}" onclick="beep();ft('${g}')">🎒 ${g}</button>`).join('')}</div>`:'';
 const info=`<div class="info-bar"><div><strong>👋 မင်္ဂလာပါ ${sNm}</strong> <span class="bdg">🎒 ${sGr}</span></div><span class="bdg" id="sc">⭐ ကြယ်ပွင့်: ${done.length*5} လုံး</span></div>`;
-
 if(!all.length){mc.innerHTML=pvHtml+info+`<p style="text-align:center;padding:30px">သင်ခန်းစာ မတင်ရသေးပါခင်ဗျာ။</p>`;return;}
 
 const subs=[...new Set(all.map(i=>i.subject))];if(!cSub||!subs.includes(cSub))cSub=subs[0];
@@ -108,7 +151,7 @@ mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='
 }
 else if(step==="cats"){
 const items=bySub.filter(i=>(i.unit||"Unit 1")===cUn&&(i.chapter||"Lesson 1")===cCh);
-const bCnt=items.filter(d=>d.pdfUrl).length,gCnt=items.filter(d=>d.gameUrl).length,wCnt=items.filter(d=>d.worksheetUrl).length;
+const bCnt=items.filter(d=>d.pdfUrl).length,gCnt=items.filter(d=>d.gameUrl).length,wCnt=items.filter(d=>d.worksheetUrl||d.interactiveWs).length;
 mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='lessons';render()">← Lesson များသို့ ပြန်သွားရန်</button><div class="step-h">✨ ${cUn} ▸ ${cCh}</div>
 <div class="cat-grid">
 <div class="cat-card" onclick="beep();cCat='book';step='items';render()"><div class="cat-ico">📖</div><div class="cat-t">လေ့လာရန် စာအုပ်</div><div class="cat-c">${bCnt} ခု ရှိသည် (နှိပ်၍ကြည့်ပါ →)</div></div>
@@ -121,9 +164,80 @@ const items=bySub.filter(i=>(i.unit||"Unit 1")===cUn&&(i.chapter||"Lesson 1")===
 let listHtml="",catTitle="";
 if(cCat==="book"){catTitle="📖 လေ့လာရန် စာအုပ်များ";const arr=items.filter(d=>d.pdfUrl);listHtml=arr.length?arr.map(d=>{const img=d.coverUrl||DEF_TR;const t=d.title.replace(/'/g,"\\'");return`<div class="card"><img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4><button class="act-btn b-book" onclick="ob('${d.pdfUrl}','${t}')">📖 စာအုပ်ဖတ်မယ် →</button></div></div>`;}).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">စာအုပ် မထည့်ရသေးပါ။</p>`;}
 else if(cCat==="game"){catTitle="🎮 Games (ဂိမ်းများ)";const arr=items.filter(d=>d.gameUrl);listHtml=arr.length?arr.map(d=>{const img=d.coverUrl||DEF_TR;const t=d.title.replace(/'/g,"\\'");const isDone=done.includes(d.id);return`<div class="card">${isDone?'<span class="dn">✅ ဆော့ပြီးပြီ</span>':''}<img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4><button class="act-btn b-game" onclick="og('${d.id}','${d.gameUrl}','${t}')">🎮 ဂိမ်းကစားမယ် →</button></div></div>`;}).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">ဂိမ်း မထည့်ရသေးပါ။</p>`;}
-else{catTitle="📄 Live Worksheets";const arr=items.filter(d=>d.worksheetUrl);listHtml=arr.length?arr.map(d=>{const img=d.coverUrl||DEF_TR;return`<div class="card"><img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4><a href="${d.worksheetUrl}" target="_blank" onclick="beep()" class="act-btn b-ws">📄 လေ့ကျင့်ခန်း ဖြေမယ် →</a></div></div>`;}).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">Live Worksheet မထည့်ရသေးပါ။</p>`;}
+else{
+  catTitle="📄 Live Worksheets";const arr=items.filter(d=>d.worksheetUrl||d.interactiveWs);
+  listHtml=arr.length?arr.map(d=>{
+    const img=d.coverUrl||DEF_TR;const isDone=done.includes(d.id);
+    const btn=d.interactiveWs?`<button onclick="openWs('${d.id}')" class="act-btn b-ws">📄 လေ့ကျင့်ခန်း ဖြေမယ် →</button>`:`<a href="${d.worksheetUrl}" target="_blank" onclick="beep()" class="act-btn b-ws">📄 လေ့ကျင့်ခန်း ဖြေမယ် →</a>`;
+    return`<div class="card">${isDone?'<span class="dn">✅ ဖြေပြီးပြီ</span>':''}<img src="${img}" class="cov"><div class="cb"><h4 style="margin:0 0 10px;font-size:16px">${d.title}</h4>${btn}</div></div>`;
+  }).join(''):`<p style="grid-column:1/-1;text-align:center;padding:20px">Live Worksheet မထည့်ရသေးပါ။</p>`;
+}
 mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='cats';render()">← စာအုပ် / Game / Worksheet ရွေးရန် ပြန်သွားမည်</button><div class="step-h">${catTitle}</div><div class="grid">${listHtml}</div>`;
 }
+}
+
+function openWs(id){beep();const item=all.find(x=>x.id===id);if(!item||!item.interactiveWs)return;curLessonId=id;curWs=item.interactiveWs;wspTitle.innerText="📄 "+item.title;wspImg.src=curWs.bg;wsp.style.display="flex";resetWs();}
+function closeWs(){beep();clearInterval(tInt);wsp.style.display="none";expPop.style.display="none";}
+function resetWs(){
+  userAns={};selWord="";matchStart=-1;matchPairs=[];wsChecked=false;expPop.style.display="none";
+  wsScore.innerText="ဖြေဆိုပြီးပါက Check Answers နှိပ်ပါ";wsScore.style.color="#118AB2";
+  clearInterval(tInt);tSec=0;wsTimer.innerText="⏱️ 00:00";
+  tInt=setInterval(()=>{tSec++;const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');wsTimer.innerText=`⏱️ ${m}:${s}`;},1000);
+  const words=curWs.boxes.filter(b=>b.type==='word').map(b=>b.ans).filter(Boolean);
+  if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}else wordBank.style.display="none";
+  renderWsBoxes();drawMatchLines();
+}
+function pickWord(el,w){beep(650);document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;el.classList.add('sel');}
+function renderWsBoxes(){
+  wspBoxes.innerHTML=curWs.boxes.map((b,i)=>{
+    const st=`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;
+    if(b.type==='text')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><input value="${userAns[i]||''}" oninput="userAns[${i}]=this.value" placeholder="?"></div>`;
+    if(b.type==='select'){const opts=(b.opts||'').split(',').map(o=>o.trim()).filter(Boolean);return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><select onchange="userAns[${i}]=this.value"><option value="">-- ရွေးပါ --</option>${opts.map(o=>`<option value="${o}" ${userAns[i]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;}
+    if(b.type==='word')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="fillWord(${i})">${userAns[i]||''}</div>`;
+    if(b.type==='tick')return `<div id="ab_${i}" class="ans-box" style="${st};font-size:20px" onclick="toggleTick(${i})">${userAns[i]==='yes'?'✔️':''}</div>`;
+    if(b.type==='match')return `<div id="ab_${i}" class="ans-box ${matchStart===i?'msel':''}" style="${st};background:rgba(56,189,248,0.18)" onclick="clickMatch(${i})"></div>`;
+    return '';
+  }).join('');
+}
+function fillWord(i){if(wsChecked){showExp(i);return;}beep(700);if(selWord){userAns[i]=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else userAns[i]="";renderWsBoxes();}
+function toggleTick(i){if(wsChecked){showExp(i);return;}beep(700);userAns[i]=userAns[i]==='yes'?'no':'yes';renderWsBoxes();}
+function clickMatch(i){
+  if(wsChecked){showExp(i);return;}beep(620);
+  if(matchStart<0){matchStart=i;renderWsBoxes();return;}if(matchStart===i){matchStart=-1;renderWsBoxes();return;}
+  matchPairs=matchPairs.filter(p=>p[0]!==matchStart&&p[1]!==matchStart&&p[0]!==i&&p[1]!==i);
+  matchPairs.push([matchStart,i]);matchStart=-1;renderWsBoxes();drawMatchLines();
+}
+function drawMatchLines(){
+  wsSvg.innerHTML=matchPairs.map(([a,b])=>{
+    const ba=curWs.boxes[a],bb=curWs.boxes[b];let col="#0284C7";
+    if(wsChecked)col=(ba.ans.trim()===bb.ans.trim()&&ba.ans.trim()!=="")?"#10B981":"#EF476F";
+    return `<line x1="${ba.x+ba.w/2}%" y1="${ba.y+ba.h/2}%" x2="${bb.x+bb.w/2}%" y2="${bb.y+bb.h/2}%" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+  }).join('');
+}
+function showExp(i){if(!wsChecked)return;const exp=curWs.boxes[i]?.exp;if(exp){expText.innerText=exp;expPop.style.display="block";}}
+async function checkWs(){
+  beep(800);clearInterval(tInt);wsChecked=true;let total=0,score=0;
+  curWs.boxes.forEach((b,i)=>{
+    const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;
+    total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();
+    const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');
+    if(ok){score++;el.classList.add('ok');}else el.classList.add('bad');
+  });
+  const matchBoxes=curWs.boxes.map((b,i)=>b.type==='match'?i:-1).filter(i=>i>=0);
+  if(matchBoxes.length){
+    total+=Math.floor(matchBoxes.length/2);
+    matchPairs.forEach(([a,b])=>{
+      const ok=curWs.boxes[a].ans.trim()===curWs.boxes[b].ans.trim()&&curWs.boxes[a].ans.trim()!=='';
+      document.getElementById('ab_'+a)?.classList.add(ok?'ok':'bad');document.getElementById('ab_'+b)?.classList.add(ok?'ok':'bad');
+      if(ok)score++;
+    });
+  }
+  drawMatchLines();
+  wsScore.innerText=`🎉 ရမှတ်: ${score} / ${total} မှတ် (အကွက်များကို နှိပ်၍ ရှင်းလင်းချက် ကြည့်နိုင်သည်)`;wsScore.style.color="#059669";
+  if(!isAdm&&curLessonId&&!done.includes(curLessonId)){
+    done.push(curLessonId);const scEl=document.getElementById('sc');if(scEl)scEl.innerText=`⭐ ကြယ်ပွင့်: ${done.length*5} လုံး`;
+    if(uid)await db.collection("users").doc(uid).update({playedIds:done});
+  }
 }
 async function og(id,u,t){beep();if(!isAdm&&!done.includes(id)){done.push(id);const el=document.getElementById('sc');if(el)el.innerText=`⭐ ကြယ်ပွင့်: ${done.length*5} လုံး`;render();if(uid)await db.collection("users").doc(uid).update({playedIds:done});}mt.innerText="🎮 "+t;fr.src=u;gm.style.display="flex";}
 function ob(u,t){beep();mt.innerText="📖 "+t;fr.src=u;gm.style.display="flex";}

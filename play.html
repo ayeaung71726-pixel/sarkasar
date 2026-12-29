@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SarKaSar စာကစား - Live Worksheet</title>
+<style>
+body{font-family:'Pyidaungsu',sans-serif;background:#F8FAFC;margin:0;display:flex;flex-direction:column;height:100vh}
+header{background:#118AB2;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hl{display:flex;align-items:center;gap:8px}.nlg{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #FFD166;background:#fff}
+.word-bank{background:#FFFBEB;border-bottom:2px solid #FDE68A;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wb-chip{background:#FFD166;color:#1E293B;padding:6px 14px;border-radius:12px;font-weight:bold;cursor:pointer;border:2px solid #F59E0B;font-size:14px}
+.wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;transform:scale(1.06)}
+.stage{flex:1;overflow:auto;padding:14px;display:flex;justify-content:center;align-items:flex-start}
+.ws-sheet{position:relative;display:inline-block;box-shadow:0 6px 20px rgba(0,0,0,.15);background:#fff}
+.ws-sheet img{display:block;max-width:100%;height:auto}
+.ws-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.ans-box{position:absolute;box-sizing:border-box;border:2px solid #38BDF8;background:rgba(255,255,255,0.88);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;color:#0F172A;cursor:pointer;overflow:hidden}
+.ans-box input,.ans-box select{width:100%;height:100%;border:none;background:transparent;text-align:center;font-weight:bold;font-size:14px;font-family:inherit;outline:none;padding:0 2px}
+.ans-box.ok{border:3px solid #10B981!important;background:rgba(209,250,229,0.92)!important;color:#065F46!important}
+.ans-box.bad{border:3px solid #EF476F!important;background:rgba(254,226,226,0.92)!important;color:#991B1B!important}
+.ans-box.msel{border:3px solid #F59E0B!important;background:rgba(254,243,199,0.95)!important}
+footer{background:#fff;padding:10px 16px;border-top:2px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chk-btn{background:#06D6A0;color:#064E3B;border:none;padding:10px 20px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+.rst-btn{background:#E2E8F0;color:#334155;border:none;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer}
+.exp-pop{display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:#1E293B;color:#fff;padding:14px 18px;border-radius:16px;max-width:90%;width:420px;z-index:1005;box-shadow:0 10px 25px rgba(0,0,0,.3);border-left:6px solid #FFD166}
+</style>
+</head>
+<body>
+<header>
+  <div class="hl"><img id="plg" class="nlg"><span id="wTitle" style="font-weight:bold;font-size:15px">SarKaSar Live Worksheet</span></div>
+  <span id="wsTimer" style="background:#0369A1;padding:4px 10px;border-radius:10px;font-weight:bold;font-size:13px">⏱️ 00:00</span>
+</header>
+<div id="wordBank" class="word-bank" style="display:none"></div>
+<div class="stage" id="stage"><p style="padding:30px;color:#64748B">ပြင်ဆင်နေပါသည်...</p></div>
+<div id="expPop" class="exp-pop" onclick="this.style.display='none'">
+  <div style="font-weight:bold;color:#FFD166;margin-bottom:4px">💡 ရှင်းလင်းချက် (နှိပ်၍ပိတ်ပါ)</div>
+  <div id="expText" style="font-size:14px;line-height:1.5"></div>
+</div>
+<footer>
+  <div id="wsScore" style="font-weight:bold;font-size:15px;color:#118AB2">ဖြေဆိုပြီးပါက Check Answers နှိပ်ပါ</div>
+  <div style="display:flex;gap:8px">
+    <button class="rst-btn" onclick="resetWs()">🔄 Reset</button>
+    <button class="chk-btn" onclick="checkWs()">✅ Check Answers</button>
+  </div>
+</footer>
+<script>
+document.getElementById('plg').src='https://i.ibb.'+'co/wNvyyh9X/IMG-20261221-131740-447.jpg';
+const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='https://www.'+'gstatic'+'.com/firebasejs/10.7.1/'+n;s.onload=r;document.head.appendChild(s);});
+let db,curWs=null,userAns={},selWord="",matchStart=-1,matchPairs=[],wsChecked=false,tSec=0,tInt=null;
+
+(async()=>{
+  const id=new URLSearchParams(location.search).get('id');
+  if(!id){stage.innerHTML="<p style='padding:30px'>Link မမှန်ကန်ပါ။</p>";return;}
+  await ld('firebase-app-compat.js');await ld('firebase-firestore-compat.js');
+  firebase.initializeApp({apiKey:"AIzaSyAq5Ll3SGdL7jz3tEsxDlqUlLFdr69Pmnw",authDomain:"sarkasar-701e9."+"firebaseapp.com",projectId:"sarkasar-701e9",storageBucket:"sarkasar-701e9."+"firebasestorage.app",messagingSenderId:"549534594978",appId:"1:549534594978:web:baca442d54bd57c062a4fb"});
+  db=firebase.firestore();
+  const doc=await db.collection("lessons").doc(id).get();
+  if(!doc.exists||!doc.data().interactiveWs){stage.innerHTML="<p style='padding:30px'>Worksheet မတွေ့ရှိပါ။</p>";return;}
+  const data=doc.data();wTitle.innerText=data.title+" (Tr Aye Aye Aung)";curWs=data.interactiveWs;
+  stage.innerHTML=`<div class="ws-sheet"><img src="${curWs.bg}" onload="drawMatchLines()"><svg id="wsSvg" class="ws-svg"></svg><div id="wspBoxes"></div></div>`;
+  resetWs();
+})();
+
+function resetWs(){
+  if(!curWs)return;
+  userAns={};selWord="";matchStart=-1;matchPairs=[];wsChecked=false;expPop.style.display="none";
+  wsScore.innerText="ဖြေဆိုပြီးပါက Check Answers နှိပ်ပါ";wsScore.style.color="#118AB2";
+  clearInterval(tInt);tSec=0;wsTimer.innerText="⏱️ 00:00";
+  tInt=setInterval(()=>{tSec++;const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');wsTimer.innerText=`⏱️ ${m}:${s}`;},1000);
+  const words=curWs.boxes.filter(b=>b.type==='word').map(b=>b.ans).filter(Boolean);
+  if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}else wordBank.style.display="none";
+  renderWsBoxes();drawMatchLines();
+}
+function pickWord(el,w){document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;el.classList.add('sel');}
+function renderWsBoxes(){
+  wspBoxes.innerHTML=curWs.boxes.map((b,i)=>{
+    const st=`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;
+    if(b.type==='text')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><input value="${userAns[i]||''}" oninput="userAns[${i}]=this.value" placeholder="?"></div>`;
+    if(b.type==='select'){const opts=(b.opts||'').split(',').map(o=>o.trim()).filter(Boolean);return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><select onchange="userAns[${i}]=this.value"><option value="">-- ရွေးပါ --</option>${opts.map(o=>`<option value="${o}" ${userAns[i]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;}
+    if(b.type==='word')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="fillWord(${i})">${userAns[i]||''}</div>`;
+    if(b.type==='tick')return `<div id="ab_${i}" class="ans-box" style="${st};font-size:20px" onclick="toggleTick(${i})">${userAns[i]==='yes'?'✔️':''}</div>`;
+    if(b.type==='match')return `<div id="ab_${i}" class="ans-box ${matchStart===i?'msel':''}" style="${st};background:rgba(56,189,248,0.18)" onclick="clickMatch(${i})"></div>`;
+    return '';
+  }).join('');
+}
+function fillWord(i){if(wsChecked){showExp(i);return;}if(selWord){userAns[i]=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else userAns[i]="";renderWsBoxes();}
+function toggleTick(i){if(wsChecked){showExp(i);return;}userAns[i]=userAns[i]==='yes'?'no':'yes';renderWsBoxes();}
+function clickMatch(i){
+  if(wsChecked){showExp(i);return;}
+  if(matchStart<0){matchStart=i;renderWsBoxes();return;}if(matchStart===i){matchStart=-1;renderWsBoxes();return;}
+  matchPairs=matchPairs.filter(p=>p[0]!==matchStart&&p[1]!==matchStart&&p[0]!==i&&p[1]!==i);
+  matchPairs.push([matchStart,i]);matchStart=-1;renderWsBoxes();drawMatchLines();
+}
+function drawMatchLines(){
+  const svg=document.getElementById('wsSvg');if(!svg)return;
+  svg.innerHTML=matchPairs.map(([a,b])=>{
+    const ba=curWs.boxes[a],bb=curWs.boxes[b];let col="#0284C7";
+    if(wsChecked)col=(ba.ans.trim()===bb.ans.trim()&&ba.ans.trim()!=="")?"#10B981":"#EF476F";
+    return `<line x1="${ba.x+ba.w/2}%" y1="${ba.y+ba.h/2}%" x2="${bb.x+bb.w/2}%" y2="${bb.y+bb.h/2}%" stroke="${col}" stroke-width="4" stroke-linecap="round"/>`;
+  }).join('');
+}
+function showExp(i){if(!wsChecked)return;const exp=curWs.boxes[i]?.exp;if(exp){expText.innerText=exp;expPop.style.display="block";}}
+function checkWs(){
+  clearInterval(tInt);wsChecked=true;let total=0,score=0;
+  curWs.boxes.forEach((b,i)=>{
+    const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;
+    total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();
+    const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');
+    if(ok){score++;el.classList.add('ok');}else el.classList.add('bad');
+  });
+  const matchBoxes=curWs.boxes.map((b,i)=>b.type==='match'?i:-1).filter(i=>i>=0);
+  if(matchBoxes.length){
+    total+=Math.floor(matchBoxes.length/2);
+    matchPairs.forEach(([a,b])=>{
+      const ok=curWs.boxes[a].ans.trim()===curWs.boxes[b].ans.trim()&&curWs.boxes[a].ans.trim()!=='';
+      document.getElementById('ab_'+a)?.classList.add(ok?'ok':'bad');document.getElementById('ab_'+b)?.classList.add(ok?'ok':'bad');
+      if(ok)score++;
+    });
+  }
+  drawMatchLines();
+  wsScore.innerText=`🎉 ရမှတ်: ${score} / ${total} မှတ်`;wsScore.style.color="#059669";
+}
+</script>
+</body>
+</html>
