@@ -36,26 +36,39 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .b-book{background:#FBBF24;color:#78350F;border-bottom:4px solid #D97706}
 .b-game{background:#38BDF8;color:#fff;border-bottom:4px solid #0284C7}
 .b-ws{background:#34D399;color:#064E3B;border-bottom:4px solid #059669}
+
+/* Fullscreen Interactive Player */
 .wsp{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#FFFDF7 radial-gradient(#FDE68A 2px,transparent 2px);background-size:24px 24px;z-index:1000;flex-direction:column}
 .wsp-h{background:#118AB2;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.word-bank{background:#FFFBEB;border-bottom:3px solid #FCD34D;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.wb-chip{background:#FFD166;color:#1E293B;padding:7px 15px;border-radius:14px;font-weight:bold;cursor:pointer;border:2px solid #F59E0B;border-bottom:4px solid #D97706;font-size:15px}
-.wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;border-bottom-color:#881337;transform:scale(1.06)}
 .wsp-stage{flex:1;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
-.smart-wrap{max-width:720px;width:100%;display:flex;flex-direction:column;gap:14px;padding-bottom:20px}
-.ws-note{background:#FEF3C7;border:2px solid #F59E0B;border-radius:16px;padding:14px 16px;color:#78350F;font-size:15px;line-height:1.7}
-.q-card{background:#fff;border-radius:20px;padding:16px;border:3px solid #BAE6FD;box-shadow:0 5px 0 #7DD3FC;font-size:16px;line-height:1.8;color:#1E293B}
-.q-card:nth-child(even){border-color:#FDE68A;box-shadow:0 5px 0 #FCD34D}
-.q-num{display:inline-block;background:#118AB2;color:#fff;padding:2px 10px;border-radius:10px;font-size:13px;font-weight:bold;margin-right:8px}
-.s-blank{display:inline-block;min-width:85px;padding:2px 10px;margin:0 4px;border-bottom:3px dashed #118AB2;background:#F0F9FF;border-radius:8px;text-align:center;font-weight:bold;color:#0369A1;cursor:pointer;vertical-align:middle}
-.s-inp{width:110px;padding:4px 8px;margin:0 4px;border:2px solid #38BDF8;border-radius:10px;font-size:15px;font-weight:bold;text-align:center;font-family:inherit}
-.s-sel{padding:4px 8px;margin:0 4px;border:2px solid #F59E0B;border-radius:10px;font-size:15px;font-weight:bold;background:#FFFBEB;font-family:inherit}
+.smart-wrap{max-width:750px;width:100%;display:flex;flex-direction:column;gap:16px;padding-bottom:30px}
+.ws-title-box{background:linear-gradient(135deg,#118AB2,#06D6A0);color:#fff;padding:16px;border-radius:20px;text-align:center;font-size:19px;font-weight:bold;box-shadow:0 5px 0 #0369A1}
+.ws-note{background:#FEF3C7;border:3px solid #F59E0B;border-radius:18px;padding:14px 16px;color:#78350F;font-size:15px;line-height:1.7}
+.sec-card{background:#fff;border-radius:22px;padding:16px;border:3px solid #BAE6FD;box-shadow:0 6px 0 #7DD3FC}
+.sec-h{background:#E0F2FE;color:#0369A1;padding:10px 14px;border-radius:14px;font-weight:bold;font-size:16px;margin-bottom:12px}
+.wb-sticky{position:sticky;top:0;z-index:20;background:#FFFBEB;border:2px solid #F59E0B;padding:10px;border-radius:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.wb-chip{background:#FFD166;color:#1E293B;padding:7px 15px;border-radius:12px;font-weight:bold;cursor:pointer;border:2px solid #F59E0B;border-bottom:4px solid #D97706;font-size:16px}
+.wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;transform:scale(1.06)}
+.q-item{padding:12px 0;border-bottom:2px dashed #E2E8F0;font-size:17px;line-height:1.9;color:#1E293B}
+.q-item:last-child{border-bottom:none}
+.aud-btn{background:#E0F2FE;color:#0369A1;border:2px solid #7DD3FC;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:middle}
+.ch-grp{display:inline-flex;gap:8px;flex-wrap:wrap;margin:4px 6px;vertical-align:middle}
+.ch-btn{padding:6px 16px;border-radius:14px;border:2px solid #CBD5E1;border-bottom:4px solid #94A3B8;background:#F8FAFC;font-weight:bold;font-size:17px;cursor:pointer;font-family:inherit;color:#0F172A}
+.ch-btn.picked{background:#38BDF8;color:#fff;border-color:#0284C7;border-bottom-color:#0369A1}
+.s-blank{display:inline-block;min-width:90px;padding:2px 12px;margin:0 4px;border-bottom:3px dashed #118AB2;background:#F0F9FF;border-radius:10px;text-align:center;font-weight:bold;color:#0369A1;cursor:pointer;vertical-align:middle}
+.s-inp{width:130px;padding:6px 10px;margin:0 6px;border:2px solid #38BDF8;border-radius:12px;font-size:16px;font-weight:bold;text-align:center;font-family:inherit}
+.m-row{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.m-btn{flex:1;padding:11px;border-radius:14px;border:2px solid #CBD5E1;border-bottom:4px solid #94A3B8;background:#F8FAFC;font-weight:bold;font-size:16px;cursor:pointer;text-align:center}
+.m-btn.msel{border-color:#F59E0B;background:#FEF3C7}
+.unj-ans{min-height:44px;background:#F0F9FF;border:2px dashed #38BDF8;border-radius:14px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.unj-pool{display:flex;gap:8px;flex-wrap:wrap}
+.unj-chip{background:#FEF3C7;border:2px solid #F59E0B;border-bottom:4px solid #D97706;padding:6px 14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;color:#78350F}
+.unj-chip.used{opacity:0.35;pointer-events:none}
 .s-ok{background:#D1FAE5!important;border-color:#10B981!important;color:#065F46!important}
 .s-bad{background:#FEE2E2!important;border-color:#EF476F!important;color:#991B1B!important}
-.m-row{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
-.m-btn{flex:1;padding:10px;border-radius:14px;border:2px solid #CBD5E1;background:#F8FAFC;font-weight:bold;font-size:15px;cursor:pointer;text-align:center}
-.m-btn.msel{border-color:#F59E0B;background:#FEF3C7}
-.exp-inline{display:none;margin-top:10px;background:#FFFBEB;border-left:5px solid #F59E0B;padding:8px 12px;border-radius:10px;font-size:14px;color:#78350F}
+.exp-inline{display:none;margin-top:8px;background:#FFFBEB;border-left:5px solid #F59E0B;padding:8px 12px;border-radius:10px;font-size:14px;color:#78350F}
+
+/* Canva Overlay Sheet */
 .ws-sheet{position:relative;display:inline-block;box-shadow:0 6px 20px rgba(0,0,0,.15);background:#fff}
 .ws-sheet img{display:block;max-width:100%;height:auto}
 .ws-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -64,6 +77,7 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .ans-box.ok{border:3px solid #10B981!important;background:rgba(209,250,229,0.92)!important;color:#065F46!important}
 .ans-box.bad{border:3px solid #EF476F!important;background:rgba(254,226,226,0.92)!important;color:#991B1B!important}
 .ans-box.msel{border:3px solid #F59E0B!important;background:rgba(254,243,199,0.95)!important}
+
 .wsp-f{background:#fff;padding:10px 16px;border-top:2px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .chk-btn{background:#06D6A0;color:#064E3B;border:none;padding:10px 20px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
 .rst-btn{background:#E2E8F0;color:#334155;border:none;padding:10px 16px;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer}
@@ -96,7 +110,7 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
       <button class="xb" onclick="closeWs()">✖ ပိတ်မည်</button>
     </div>
   </div>
-  <div id="wordBank" class="word-bank" style="display:none"></div>
+  <div id="canvaWb" class="wb-sticky" style="display:none;border-radius:0;margin:0"></div>
   <div id="wspStage" class="wsp-stage"></div>
   <div id="expPop" class="exp-pop" onclick="this.style.display='none'">
     <div style="font-weight:bold;color:#FFD166;margin-bottom:4px">💡 ရှင်းလင်းချက် (နှိပ်၍ပိတ်ပါ)</div>
@@ -117,9 +131,14 @@ document.getElementById('dlg').src='https://i.ibb.'+'co/wNvyyh9X/IMG-20261221-13
 const DEF_TR='https://i.ibb.'+'co/fzLHQc6D/IMG-20261226-230457-645.jpg';
 const ld=n=>new Promise(r=>{const s=document.createElement('script');s.src='https://www.'+'gstatic'+'.com/firebasejs/10.7.1/'+n;s.onload=r;document.head.appendChild(s);});
 let auth,db,uid="",isAdm=false,sGr="",sNm="",all=[],done=[],cSub="",cUn="",cCh="",step="units",cCat="",sndOn=true,bk=0,allGrades=[];
-let wsModeCur="",curWs=null,smartItems=[],curLessonId="",userAns={},selWord="",matchStart=-1,matchPairs=[],wsChecked=false,tSec=0,tInt=null;
+let wsModeCur="",curWs=null,secData=[],curLessonId="",userAns={},selWord="",selSec=-1,matchStart=-1,matchPairs=[],wsChecked=false,tSec=0,tInt=null;
 
 function beep(f=580){if(!sndOn)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=f;g.gain.setValueAtTime(0.1,c.currentTime);o.start();o.stop(c.currentTime+0.09);}catch(e){}}
+function speakText(txt,audUrl){
+  beep(620);
+  if(audUrl){new Audio(audUrl).play().catch(()=>{});return;}
+  if('speechSynthesis' in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='my-MM';window.speechSynthesis.speak(u);}
+}
 history.pushState(null,null,location.href);
 window.onpopstate=()=>{if(wsp.style.display==="flex"){closeWs();history.pushState(null,null,location.href);return;}if(gm.style.display==="flex"){cg();history.pushState(null,null,location.href);return;}if(step!=="units"){beep();if(step==="items")step="cats";else if(step==="cats")step="lessons";else step="units";render();history.pushState(null,null,location.href);return;}const n=Date.now();if(n-bk<2000)history.back();else{bk=n;tst.style.display="block";setTimeout(()=>tst.style.display="none",2000);history.pushState(null,null,location.href);}};
 
@@ -182,33 +201,34 @@ else{
 mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='cats';render()">← စာအုပ် / Game / Worksheet ရွေးရန် ပြန်သွားမည်</button><div class="step-h">${catTitle}</div><div class="grid">${listHtml}</div>`;
 }
 }
-function parseSmartText(raw,fillType){
-  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
-  let qList=[],mLeft=[],mRight=[],ansCounter=0;
-  lines.forEach(line=>{
-    let [qPart,expPart]=line.split('//');
-    qPart=qPart.trim();expPart=(expPart||'').trim();
-    if(qPart.includes('=')&&!qPart.includes('[')&&!qPart.includes('(')){
-      const [l,r]=qPart.split('=').map(s=>s.trim());
-      if(l&&r){const id=mLeft.length;mLeft.push({id,text:l,exp:expPart});mRight.push({id,text:r});}
-    }else{
-      let html=qPart;
-      html=html.replace(/\[([^\]]+)\]/g,(_,ans)=>{
-        const idx=ansCounter++;
-        return `<span data-idx="${idx}" data-type="${fillType}" data-ans="${ans.trim()}" data-exp="${expPart}"></span>`;
-      });
-      html=html.replace(/\(([^)]+)\)/g,(_,grp)=>{
-        const idx=ansCounter++;
-        const opts=grp.split('|').map(o=>o.trim());
-        let correct="";const cleanOpts=opts.map(o=>{if(o.startsWith('*')){correct=o.slice(1).trim();return correct;}return o;});
-        return `<span data-idx="${idx}" data-type="select" data-ans="${correct}" data-opts="${cleanOpts.join(',')}" data-exp="${expPart}"></span>`;
-      });
-      qList.push({html,exp:expPart});
-    }
-  });
-  return {qList,mLeft,mRight,ansCounter};
-}
 
+/* Parse [TITLE], [NOTE], [SECTION], [CHOICE], [WORDBANK], [MATCHING], [UNJUMBLE], [SHORTANSWER] */
+function parseBulkSections(raw){
+  const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
+  let title="",noteLines=[],sections=[],curSec=null,mode="CHOICE";
+  for(let i=0;i<lines.length;i++){
+    const l=lines[i];
+    if(l==='[TITLE]'){if(lines[i+1]){title=lines[i+1];i++;}continue;}
+    if(l==='[NOTE]'){mode="NOTE";continue;}
+    if(l.startsWith('[SECTION')){
+      const st=l.replace(/^\[SECTION:?\s*/i,'').replace(/\]$/,'').trim();
+      curSec={title:st,type:"CHOICE",items:[]};sections.push(curSec);continue;
+    }
+    if(/^\[(CHOICE|WORDBANK|MATCHING|UNJUMBLE|SHORTANSWER)\]$/i.test(l)){
+      mode=l.replace(/[\[\]]/g,'').toUpperCase();
+      if(!curSec){curSec={title:"",type:mode,items:[]};sections.push(curSec);}
+      else curSec.type=mode;
+      continue;
+    }
+    if(mode==="NOTE"){noteLines.push(l);continue;}
+    if(!curSec){curSec={title:"",type:"CHOICE",items:[]};sections.push(curSec);}
+    let [body,exp]=l.split('//');body=body.trim();exp=(exp||'').trim();
+    let aud="";const am=body.match(/\[AUDIO:\s*([^\]]+)\]/i);
+    if(am){aud=am[1].trim();body=body.replace(am[0],'').trim();}
+    curSec.items.push({raw:body,exp,aud});
+  }
+  return {title,note:noteLines.join('\n'),sections};
+}
 function openWs(id){
   beep();const item=all.find(x=>x.id===id);if(!item)return;
   curLessonId=id;wspTitle.innerText="📄 "+item.title;
@@ -220,78 +240,105 @@ function openWs(id){
 function closeWs(){beep();clearInterval(tInt);wsp.style.display="none";expPop.style.display="none";}
 
 function resetWs(){
-  userAns={};selWord="";matchStart=-1;matchPairs=[];wsChecked=false;expPop.style.display="none";
+  userAns={};selWord="";selSec=-1;matchStart=-1;matchPairs=[];wsChecked=false;expPop.style.display="none";canvaWb.style.display="none";
   wsScore.innerText="ဖြေဆိုပြီးပါက Check Answers နှိပ်ပါ";wsScore.style.color="#118AB2";
   clearInterval(tInt);tSec=0;wsTimer.innerText="⏱️ 00:00";
   tInt=setInterval(()=>{tSec++;const m=String(Math.floor(tSec/60)).padStart(2,'0'),s=String(tSec%60).padStart(2,'0');wsTimer.innerText=`⏱️ ${m}:${s}`;},1000);
 
   if(wsModeCur==="smart"){
-    const parsed=parseSmartText(curWs.raw,curWs.fillType);
-    smartItems=[];
-    let noteHtml=curWs.note?`<div class="ws-note"><strong>📌 မှတ်စု / လမ်းညွှန်ချက်:</strong><br>${curWs.note.replace(/\n/g,'<br>')}</div>`:'';
-    let bgHtml=curWs.bg?`<img src="${curWs.bg}" style="width:100%;max-height:240px;object-fit:contain;border-radius:16px;background:#fff;padding:6px">`:'';
-    let cardsHtml=parsed.qList.map((q,qi)=>{
-      const div=document.createElement('div');div.innerHTML=q.html;
-      div.querySelectorAll('span[data-idx]').forEach(sp=>{
-        const idx=+sp.dataset.idx,tp=sp.dataset.type,ans=sp.dataset.ans,exp=sp.dataset.exp,opts=sp.dataset.opts||'';
-        smartItems[idx]={type:tp,ans,exp,opts};
-        if(tp==='word')sp.outerHTML=`<span id="sb_${idx}" class="s-blank" onclick="fillSmartWord(${idx})">...</span>`;
-        else if(tp==='text')sp.outerHTML=`<input id="sb_${idx}" class="s-inp" oninput="userAns[${idx}]=this.value" placeholder="?">`;
-        else if(tp==='select'){
-          const oArr=opts.split(',');
-          sp.outerHTML=`<select id="sb_${idx}" class="s-sel" onchange="userAns[${idx}]=this.value"><option value="">-- ရွေးပါ --</option>${oArr.map(o=>`<option value="${o}">${o}</option>`).join('')}</select>`;
-        }
-      });
-      return `<div class="q-card" onclick="toggleInlineExp(this)"><span class="q-num">မေးခွန်း ${qi+1}</span>${div.innerHTML}${q.exp?`<div class="exp-inline">💡 ${q.exp}</div>`:''}</div>`;
-    }).join('');
+    const parsed=parseBulkSections(curWs.raw);
+    secData=parsed.sections;
+    let html=`<div class="smart-wrap">`;
+    if(parsed.title)html+=`<div class="ws-title-box">✨ ${parsed.title}</div>`;
+    const combNote=[curWs.note,parsed.note].filter(Boolean).join('\n');
+    if(combNote)html+=`<div class="ws-note"><strong>📌 သင်ခန်းစာ မှတ်စု / လမ်းညွှန်ချက်:</strong><br>${combNote.replace(/\n/g,'<br>')}</div>`;
+    if(curWs.bg)html+=`<img src="${curWs.bg}" style="width:100%;max-height:240px;object-fit:contain;border-radius:16px;background:#fff;padding:6px">`;
 
-    if(parsed.mLeft.length){
-      const shufR=[...parsed.mRight].sort(()=>Math.random()-0.5);
-      cardsHtml+=`<div class="q-card"><div style="font-weight:bold;color:#118AB2;margin-bottom:6px">🔗 ဘယ်ဘက်နှင့် ညာဘက် မှန်ကန်စွာ တွဲပါ (နှိပ်၍တွဲပါ)</div>`+
-      parsed.mLeft.map((l,i)=>`<div class="m-row"><div id="ml_${l.id}" class="m-btn" onclick="pickSmartMatch('L',${l.id})">${l.text}</div><div id="mr_${shufR[i].id}" class="m-btn" onclick="pickSmartMatch('R',${shufR[i].id})">${shufR[i].text}</div></div>`).join('')+`</div>`;
-      curWs._mCount=parsed.mLeft.length;
-    }else curWs._mCount=0;
+    secData.forEach((sec,si)=>{
+      html+=`<div class="sec-card">`;
+      if(sec.title)html+=`<div class="sec-h">🌟 ${sec.title}</div>`;
 
-    wspStage.innerHTML=`<div class="smart-wrap">${noteHtml}${bgHtml}${cardsHtml}</div>`;
-    const words=smartItems.filter(x=>x&&x.type==='word').map(x=>x.ans);
-    if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}
-    else wordBank.style.display="none";
+      if(sec.type==="CHOICE"){
+        sec.items.forEach((it,qi)=>{
+          const key=`${si}_${qi}`;let chList=[],ans="";
+          const qHtml=it.raw.replace(/\(([^)]+)\)/g,(_,grp)=>{
+            const parts=grp.split('/').map(s=>s.trim()).filter(Boolean);
+            chList=parts.map(p=>{if(p.startsWith('*')){ans=p.slice(1).trim();return ans;}return p;});
+            return `<span class="ch-grp" id="cg_${key}">${chList.map((c,ci)=>`<button type="button" class="ch-btn" id="cb_${key}_${ci}" onclick="pickChoice('${key}',${ci},'${c.replace(/'/g,"\\'")}')">${c}</button>`).join('')}</span>`;
+          });
+          it._ans=ans;it._key=key;
+          const cleanSpeak=it.raw.replace(/\([^)]+\)/g,'').replace(/^[၀-၉0-9]+။\s*/,'');
+          html+=`<div class="q-item"><button type="button" class="aud-btn" onclick="speakText('${cleanSpeak.replace(/'/g,"\\'")}','${it.aud}')">🔊</button>${qHtml}${it.exp?`<div class="exp-inline">💡 ${it.exp}</div>`:''}</div>`;
+        });
+      }
+      else if(sec.type==="WORDBANK"){
+        let words=[];
+        const rowsHtml=sec.items.map((it,qi)=>{
+          const key=`${si}_${qi}`;let ans="";
+          const qHtml=it.raw.replace(/\{([^}]+)\}/g,(_,w)=>{ans=w.trim();words.push(ans);return `<span id="wb_${key}" class="s-blank" onclick="fillWb(${si},'${key}')">...</span>`;});
+          it._ans=ans;it._key=key;
+          const cleanSpeak=it.raw.replace(/\{[^}]+\}/g,'ကွက်လပ်').replace(/^[၀-၉0-9]+။\s*/,'');
+          return `<div class="q-item"><button type="button" class="aud-btn" onclick="speakText('${cleanSpeak.replace(/'/g,"\\'")}','${it.aud}')">🔊</button>${qHtml}${it.exp?`<div class="exp-inline">💡 ${it.exp}</div>`:''}</div>`;
+        }).join('');
+        const shufW=[...words].sort(()=>Math.random()-0.5);
+        html+=`<div class="wb-sticky" id="wbs_${si}">${shufW.map(w=>`<div class="wb-chip" onclick="pickWbChip(this,${si},'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('')}</div>`+rowsHtml;
+      }
+      else if(sec.type==="MATCHING"){
+        let lefts=[],rights=[];
+        sec.items.forEach((it,qi)=>{const [l,r]=it.raw.split('=').map(s=>s.trim());if(l&&r){lefts.push({id:qi,text:l,aud:it.aud});rights.push({id:qi,text:r});}});
+        sec._mCount=lefts.length;
+        const shufR=[...rights].sort(()=>Math.random()-0.5);
+        html+=lefts.map((l,i)=>`<div class="m-row"><div id="ml_${si}_${l.id}" class="m-btn" onclick="pickSMatch(${si},'L',${l.id})"><button type="button" class="aud-btn" onclick="event.stopPropagation();speakText('${l.text.replace(/'/g,"\\'")}','${l.aud}')">🔊</button>${l.text}</div><div id="mr_${si}_${shufR[i].id}" class="m-btn" onclick="pickSMatch(${si},'R',${shufR[i].id})">${shufR[i].text}</div></div>`).join('');
+      }
+      else if(sec.type==="UNJUMBLE"){
+        sec.items.forEach((it,qi)=>{
+          const key=`${si}_${qi}`;const parts=it.raw.split('/').map(s=>s.trim()).filter(Boolean);
+          it._ans=parts.join(' ');it._parts=parts;it._key=key;userAns[key]=[];
+          const shufP=[...parts].map((t,idx)=>({t,idx})).sort(()=>Math.random()-0.5);
+          html+=`<div class="q-item"><div style="font-size:14px;color:#0369A1;font-weight:bold;margin-bottom:4px">🧩 ဝါကျမှန်အောင် အစဉ်လိုက် နှိပ်စီပါ (ပြန်ဖြုတ်လိုလျှင် အပေါ်ကတ်ကို နှိပ်ပါ)</div><div id="ua_${key}" class="unj-ans"></div><div class="unj-pool">${shufP.map(p=>`<button type="button" id="up_${key}_${p.idx}" class="unj-chip" onclick="addUnj('${key}',${p.idx},'${p.t.replace(/'/g,"\\'")}')">${p.t}</button>`).join('')}</div>${it.exp?`<div class="exp-inline">💡 ${it.exp}</div>`:''}</div>`;
+        });
+      }
+      else if(sec.type==="SHORTANSWER"){
+        sec.items.forEach((it,qi)=>{
+          const key=`${si}_${qi}`;const [q,a]=it.raw.split('=').map(s=>s.trim());
+          it._ans=a||'';it._key=key;
+          html+=`<div class="q-item"><button type="button" class="aud-btn" onclick="speakText('${q.replace(/'/g,"\\'")}','${it.aud}')">🔊</button>${q} <input id="sa_${key}" class="s-inp" oninput="userAns['${key}']=this.value" placeholder="အဖြေရိုက်ပါ">${it.exp?`<div class="exp-inline">💡 ${it.exp}</div>`:''}</div>`;
+        });
+      }
+      html+=`</div>`;
+    });
+    html+=`</div>`;wspStage.innerHTML=html;
   }else{
     let noteBar=curWs.note?`<div class="ws-note" style="max-width:720px;margin:0 auto 12px"><strong>📌 မှတ်စု:</strong> ${curWs.note.replace(/\n/g,'<br>')}</div>`:'';
     wspStage.innerHTML=`<div style="width:100%;text-align:center">${noteBar}<div id="wsSheet" class="ws-sheet"><img id="wspImg" src="${curWs.bg}" onload="drawMatchLines()"><svg id="wsSvg" class="ws-svg"></svg><div id="wspBoxes"></div></div></div>`;
     const words=curWs.boxes.filter(b=>b.type==='word').map(b=>b.ans).filter(Boolean);
-    if(words.length){wordBank.style.display="flex";wordBank.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}else wordBank.style.display="none";
+    if(words.length){canvaWb.style.display="flex";canvaWb.innerHTML=[...words].sort(()=>Math.random()-0.5).map(w=>`<div class="wb-chip" onclick="pickCanvaWord(this,'${w.replace(/'/g,"\\'")}')">${w}</div>`).join('');}
     renderWsBoxes();drawMatchLines();
   }
 }
 
-function pickWord(el,w){beep(650);document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;el.classList.add('sel');}
-function fillSmartWord(idx){if(wsChecked)return;beep(700);const el=document.getElementById('sb_'+idx);if(selWord){userAns[idx]=selWord;el.innerText=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else{userAns[idx]="";el.innerText="...";}}
-let smL=-1;
-function pickSmartMatch(side,id){
-  if(wsChecked)return;beep(620);
-  if(side==='L'){document.querySelectorAll('[id^="ml_"]').forEach(e=>e.classList.remove('msel'));smL=id;document.getElementById('ml_'+id).classList.add('msel');}
-  else if(smL>=0){
-    matchPairs=matchPairs.filter(p=>p[0]!==smL&&p[1]!==id);matchPairs.push([smL,id]);
-    const colors=['#BAE6FD','#FDE68A','#DDD6FE','#FBCFE8','#BBF7D0'];const col=colors[matchPairs.length%colors.length];
-    document.getElementById('ml_'+smL).style.background=col;document.getElementById('mr_'+id).style.background=col;
-    document.getElementById('ml_'+smL).classList.remove('msel');smL=-1;
+/* Smart Section Interactions */
+function pickChoice(key,ci,val){if(wsChecked)return;beep(680);userAns[key]=val;document.querySelectorAll(`[id^="cb_${key}_"]`).forEach(b=>b.classList.remove('picked'));document.getElementById(`cb_${key}_${ci}`).classList.add('picked');}
+function pickWbChip(el,si,w){if(wsChecked)return;beep(650);document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;selSec=si;el.classList.add('sel');}
+function fillWb(si,key){if(wsChecked)return;beep(700);const el=document.getElementById('wb_'+key);if(selWord&&selSec===si){userAns[key]=selWord;el.innerText=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else{userAns[key]="";el.innerText="...";}}
+let smState={};
+function pickSMatch(si,side,id){
+  if(wsChecked)return;beep(620);if(!smState[si])smState[si]={l:-1,pairs:[]};
+  if(side==='L'){document.querySelectorAll(`[id^="ml_${si}_"]`).forEach(e=>e.classList.remove('msel'));smState[si].l=id;document.getElementById(`ml_${si}_${id}`).classList.add('msel');}
+  else if(smState[si].l>=0){
+    const l=smState[si].l;smState[si].pairs=smState[si].pairs.filter(p=>p[0]!==l&&p[1]!==id);smState[si].pairs.push([l,id]);
+    const cols=['#BAE6FD','#FDE68A','#DDD6FE','#FBCFE8','#BBF7D0'];const c=cols[smState[si].pairs.length%cols.length];
+    document.getElementById(`ml_${si}_${l}`).style.background=c;document.getElementById(`mr_${si}_${id}`).style.background=c;
+    document.getElementById(`ml_${si}_${l}`).classList.remove('msel');smState[si].l=-1;
   }
 }
-function toggleInlineExp(card){if(!wsChecked)return;const ex=card.querySelector('.exp-inline');if(ex)ex.style.display=ex.style.display==='block'?'none':'block';}
+function addUnj(key,idx,txt){if(wsChecked)return;beep(680);userAns[key].push({idx,txt});document.getElementById(`up_${key}_${idx}`).classList.add('used');renderUnjAns(key);}
+function remUnj(key,pos){if(wsChecked)return;beep(520);const rem=userAns[key].splice(pos,1)[0];if(rem)document.getElementById(`up_${key}_${rem.idx}`).classList.remove('used');renderUnjAns(key);}
+function renderUnjAns(key){document.getElementById('ua_'+key).innerHTML=userAns[key].map((u,pos)=>`<span class="unj-chip" onclick="remUnj('${key}',${pos})">${u.txt}</span>`).join('');}
 
-function renderWsBoxes(){
-  const boxEl=document.getElementById('wspBoxes');if(!boxEl)return;
-  boxEl.innerHTML=curWs.boxes.map((b,i)=>{
-    const st=`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;
-    if(b.type==='text')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><input value="${userAns[i]||''}" oninput="userAns[${i}]=this.value" placeholder="?"></div>`;
-    if(b.type==='select'){const opts=(b.opts||'').split(',').map(o=>o.trim()).filter(Boolean);return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><select onchange="userAns[${i}]=this.value"><option value="">-- ရွေးပါ --</option>${opts.map(o=>`<option value="${o}" ${userAns[i]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;}
-    if(b.type==='word')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="fillWord(${i})">${userAns[i]||''}</div>`;
-    if(b.type==='tick')return `<div id="ab_${i}" class="ans-box" style="${st};font-size:20px" onclick="toggleTick(${i})">${userAns[i]==='yes'?'✔️':''}</div>`;
-    if(b.type==='match')return `<div id="ab_${i}" class="ans-box ${matchStart===i?'msel':''}" style="${st};background:rgba(56,189,248,0.18)" onclick="clickMatch(${i})"></div>`;
-    return '';
-  }).join('');
-}
+/* Canva Overlay Interactions */
+function pickCanvaWord(el,w){beep(650);document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;el.classList.add('sel');}
+function renderWsBoxes(){const boxEl=document.getElementById('wspBoxes');if(!boxEl)return;boxEl.innerHTML=curWs.boxes.map((b,i)=>{const st=`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;if(b.type==='text')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><input value="${userAns[i]||''}" oninput="userAns[${i}]=this.value" placeholder="?"></div>`;if(b.type==='select'){const opts=(b.opts||'').split(',').map(o=>o.trim()).filter(Boolean);return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><select onchange="userAns[${i}]=this.value"><option value="">-- ရွေးပါ --</option>${opts.map(o=>`<option value="${o}" ${userAns[i]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;}if(b.type==='word')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="fillWord(${i})">${userAns[i]||''}</div>`;if(b.type==='tick')return `<div id="ab_${i}" class="ans-box" style="${st};font-size:20px" onclick="toggleTick(${i})">${userAns[i]==='yes'?'✔️':''}</div>`;if(b.type==='match')return `<div id="ab_${i}" class="ans-box ${matchStart===i?'msel':''}" style="${st};background:rgba(56,189,248,0.18)" onclick="clickMatch(${i})"></div>`;return '';}).join('');}
 function fillWord(i){if(wsChecked){showExp(i);return;}beep(700);if(selWord){userAns[i]=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else userAns[i]="";renderWsBoxes();}
 function toggleTick(i){if(wsChecked){showExp(i);return;}beep(700);userAns[i]=userAns[i]==='yes'?'no':'yes';renderWsBoxes();}
 function clickMatch(i){if(wsChecked){showExp(i);return;}beep(620);if(matchStart<0){matchStart=i;renderWsBoxes();return;}if(matchStart===i){matchStart=-1;renderWsBoxes();return;}matchPairs=matchPairs.filter(p=>p[0]!==matchStart&&p[1]!==matchStart&&p[0]!==i&&p[1]!==i);matchPairs.push([matchStart,i]);matchStart=-1;renderWsBoxes();drawMatchLines();}
@@ -301,16 +348,14 @@ function showExp(i){if(!wsChecked)return;const exp=curWs.boxes[i]?.exp;if(exp){e
 async function checkWs(){
   beep(800);clearInterval(tInt);wsChecked=true;let total=0,score=0;
   if(wsModeCur==="smart"){
-    smartItems.forEach((it,idx)=>{
-      if(!it)return;total++;const el=document.getElementById('sb_'+idx);
-      const u=(userAns[idx]||'').trim().toLowerCase(),a=(it.ans||'').trim().toLowerCase();
-      if(u===a&&a!==''){score++;el?.classList.add('s-ok');}else el?.classList.add('s-bad');
+    secData.forEach((sec,si)=>{
+      if(sec.type==="CHOICE"){sec.items.forEach(it=>{total++;const u=(userAns[it._key]||'').trim(),ok=(u===it._ans&&it._ans!=='');if(ok)score++;document.querySelectorAll(`[id^="cb_${it._key}_"]`).forEach(b=>{if(b.innerText.trim()===it._ans)b.classList.add('s-ok');else if(b.classList.contains('picked'))b.classList.add('s-bad');});});}
+      else if(sec.type==="WORDBANK"){sec.items.forEach(it=>{total++;const el=document.getElementById('wb_'+it._key);const u=(userAns[it._key]||'').trim();if(u===it._ans&&it._ans!==''){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.innerText=`${u||'?'} → ${it._ans}`;}});}
+      else if(sec.type==="MATCHING"){total+=sec._mCount;const ps=smState[si]?.pairs||[];ps.forEach(([l,r])=>{const ok=(l===r);document.getElementById(`ml_${si}_${l}`)?.classList.add(ok?'s-ok':'s-bad');document.getElementById(`mr_${si}_${r}`)?.classList.add(ok?'s-ok':'s-bad');if(ok)score++;});}
+      else if(sec.type==="UNJUMBLE"){sec.items.forEach(it=>{total++;const el=document.getElementById('ua_'+it._key);const u=(userAns[it._key]||[]).map(x=>x.txt).join(' ');if(u===it._ans){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.innerHTML+=`<div style="width:100%;font-size:13px;margin-top:4px">✅ အမှန်: ${it._ans}</div>`;}});}
+      else if(sec.type==="SHORTANSWER"){sec.items.forEach(it=>{total++;const el=document.getElementById('sa_'+it._key);const u=(userAns[it._key]||'').trim().toLowerCase();if(u===it._ans.toLowerCase()&&it._ans!==''){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.value=`${el.value} (${it._ans})`;}});}
     });
-    if(curWs._mCount){
-      total+=curWs._mCount;
-      matchPairs.forEach(([l,r])=>{const ok=(l===r);document.getElementById('ml_'+l)?.classList.add(ok?'s-ok':'s-bad');document.getElementById('mr_'+r)?.classList.add(ok?'s-ok':'s-bad');if(ok)score++;});
-    }
-    document.querySelectorAll('.exp-inline').forEach(e=>e.style.display='block');
+    document.querySelectorAll('.exp-inline').forEach(e=>e.style.display='block');smState={};
   }else{
     curWs.boxes.forEach((b,i)=>{const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');if(ok){score++;el.classList.add('ok');}else el.classList.add('bad');});
     const matchBoxes=curWs.boxes.map((b,i)=>b.type==='match'?i:-1).filter(i=>i>=0);
