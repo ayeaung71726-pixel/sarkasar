@@ -37,7 +37,6 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .b-game{background:#38BDF8;color:#fff;border-bottom:4px solid #0284C7}
 .b-ws{background:#34D399;color:#064E3B;border-bottom:4px solid #059669}
 
-/* Fullscreen Interactive Player */
 .wsp{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#FFFDF7 radial-gradient(#FDE68A 2px,transparent 2px);background-size:24px 24px;z-index:1000;flex-direction:column}
 .wsp-h{background:#118AB2;color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .wsp-stage{flex:1;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:flex-start}
@@ -51,6 +50,7 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .wb-chip.sel{background:#EF476F;color:#fff;border-color:#BE123C;transform:scale(1.06)}
 .q-item{padding:12px 0;border-bottom:2px dashed #E2E8F0;font-size:17px;line-height:1.9;color:#1E293B}
 .q-item:last-child{border-bottom:none}
+.q-wrong{color:#DC2626!important;background:#FEF2F2;border-radius:14px;padding:10px 12px!important;margin:4px 0}
 .aud-btn{background:#E0F2FE;color:#0369A1;border:2px solid #7DD3FC;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:middle}
 .ch-grp{display:inline-flex;gap:8px;flex-wrap:wrap;margin:4px 6px;vertical-align:middle}
 .ch-btn{padding:6px 16px;border-radius:14px;border:2px solid #CBD5E1;border-bottom:4px solid #94A3B8;background:#F8FAFC;font-weight:bold;font-size:17px;cursor:pointer;font-family:inherit;color:#0F172A}
@@ -65,17 +65,16 @@ header{background:#fff;padding:10px 16px;display:flex;justify-content:space-betw
 .unj-chip{background:#FEF3C7;border:2px solid #F59E0B;border-bottom:4px solid #D97706;padding:6px 14px;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer;color:#78350F}
 .unj-chip.used{opacity:0.35;pointer-events:none}
 .s-ok{background:#D1FAE5!important;border-color:#10B981!important;color:#065F46!important}
-.s-bad{background:#FEE2E2!important;border-color:#EF476F!important;color:#991B1B!important}
+.s-bad{background:#FEE2E2!important;border-color:#EF476F!important;color:#DC2626!important}
 .exp-inline{display:none;margin-top:8px;background:#FFFBEB;border-left:5px solid #F59E0B;padding:8px 12px;border-radius:10px;font-size:14px;color:#78350F}
 
-/* Canva Overlay Sheet */
 .ws-sheet{position:relative;display:inline-block;box-shadow:0 6px 20px rgba(0,0,0,.15);background:#fff}
 .ws-sheet img{display:block;max-width:100%;height:auto}
 .ws-svg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
 .ans-box{position:absolute;box-sizing:border-box;border:2px solid #38BDF8;background:rgba(255,255,255,0.88);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;color:#0F172A;cursor:pointer;overflow:hidden}
 .ans-box input,.ans-box select{width:100%;height:100%;border:none;background:transparent;text-align:center;font-weight:bold;font-size:14px;font-family:inherit;outline:none;padding:0 2px}
 .ans-box.ok{border:3px solid #10B981!important;background:rgba(209,250,229,0.92)!important;color:#065F46!important}
-.ans-box.bad{border:3px solid #EF476F!important;background:rgba(254,226,226,0.92)!important;color:#991B1B!important}
+.ans-box.bad{border:3px solid #EF476F!important;background:rgba(254,226,226,0.92)!important;color:#DC2626!important}
 .ans-box.msel{border:3px solid #F59E0B!important;background:rgba(254,243,199,0.95)!important}
 
 .wsp-f{background:#fff;padding:10px 16px;border-top:2px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -202,7 +201,6 @@ mc.innerHTML=pvHtml+info+topNav+`<button class="back-btn" onclick="beep();step='
 }
 }
 
-/* Parse [TITLE], [NOTE], [SECTION], [CHOICE], [WORDBANK], [MATCHING], [UNJUMBLE], [SHORTANSWER] */
 function parseBulkSections(raw){
   const lines=raw.split('\n').map(l=>l.trim()).filter(Boolean);
   let title="",noteLines=[],sections=[],curSec=null,mode="CHOICE";
@@ -317,7 +315,6 @@ function resetWs(){
   }
 }
 
-/* Smart Section Interactions */
 function pickChoice(key,ci,val){if(wsChecked)return;beep(680);userAns[key]=val;document.querySelectorAll(`[id^="cb_${key}_"]`).forEach(b=>b.classList.remove('picked'));document.getElementById(`cb_${key}_${ci}`).classList.add('picked');}
 function pickWbChip(el,si,w){if(wsChecked)return;beep(650);document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;selSec=si;el.classList.add('sel');}
 function fillWb(si,key){if(wsChecked)return;beep(700);const el=document.getElementById('wb_'+key);if(selWord&&selSec===si){userAns[key]=selWord;el.innerText=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else{userAns[key]="";el.innerText="...";}}
@@ -336,7 +333,6 @@ function addUnj(key,idx,txt){if(wsChecked)return;beep(680);userAns[key].push({id
 function remUnj(key,pos){if(wsChecked)return;beep(520);const rem=userAns[key].splice(pos,1)[0];if(rem)document.getElementById(`up_${key}_${rem.idx}`).classList.remove('used');renderUnjAns(key);}
 function renderUnjAns(key){document.getElementById('ua_'+key).innerHTML=userAns[key].map((u,pos)=>`<span class="unj-chip" onclick="remUnj('${key}',${pos})">${u.txt}</span>`).join('');}
 
-/* Canva Overlay Interactions */
 function pickCanvaWord(el,w){beep(650);document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));selWord=w;el.classList.add('sel');}
 function renderWsBoxes(){const boxEl=document.getElementById('wspBoxes');if(!boxEl)return;boxEl.innerHTML=curWs.boxes.map((b,i)=>{const st=`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%`;if(b.type==='text')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><input value="${userAns[i]||''}" oninput="userAns[${i}]=this.value" placeholder="?"></div>`;if(b.type==='select'){const opts=(b.opts||'').split(',').map(o=>o.trim()).filter(Boolean);return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="showExp(${i})"><select onchange="userAns[${i}]=this.value"><option value="">-- ရွေးပါ --</option>${opts.map(o=>`<option value="${o}" ${userAns[i]===o?'selected':''}>${o}</option>`).join('')}</select></div>`;}if(b.type==='word')return `<div id="ab_${i}" class="ans-box" style="${st}" onclick="fillWord(${i})">${userAns[i]||''}</div>`;if(b.type==='tick')return `<div id="ab_${i}" class="ans-box" style="${st};font-size:20px" onclick="toggleTick(${i})">${userAns[i]==='yes'?'✔️':''}</div>`;if(b.type==='match')return `<div id="ab_${i}" class="ans-box ${matchStart===i?'msel':''}" style="${st};background:rgba(56,189,248,0.18)" onclick="clickMatch(${i})"></div>`;return '';}).join('');}
 function fillWord(i){if(wsChecked){showExp(i);return;}beep(700);if(selWord){userAns[i]=selWord;selWord="";document.querySelectorAll('.wb-chip').forEach(c=>c.classList.remove('sel'));}else userAns[i]="";renderWsBoxes();}
@@ -349,15 +345,15 @@ async function checkWs(){
   beep(800);clearInterval(tInt);wsChecked=true;let total=0,score=0;
   if(wsModeCur==="smart"){
     secData.forEach((sec,si)=>{
-      if(sec.type==="CHOICE"){sec.items.forEach(it=>{total++;const u=(userAns[it._key]||'').trim(),ok=(u===it._ans&&it._ans!=='');if(ok)score++;document.querySelectorAll(`[id^="cb_${it._key}_"]`).forEach(b=>{if(b.innerText.trim()===it._ans)b.classList.add('s-ok');else if(b.classList.contains('picked'))b.classList.add('s-bad');});});}
-      else if(sec.type==="WORDBANK"){sec.items.forEach(it=>{total++;const el=document.getElementById('wb_'+it._key);const u=(userAns[it._key]||'').trim();if(u===it._ans&&it._ans!==''){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.innerText=`${u||'?'} → ${it._ans}`;}});}
-      else if(sec.type==="MATCHING"){total+=sec._mCount;const ps=smState[si]?.pairs||[];ps.forEach(([l,r])=>{const ok=(l===r);document.getElementById(`ml_${si}_${l}`)?.classList.add(ok?'s-ok':'s-bad');document.getElementById(`mr_${si}_${r}`)?.classList.add(ok?'s-ok':'s-bad');if(ok)score++;});}
-      else if(sec.type==="UNJUMBLE"){sec.items.forEach(it=>{total++;const el=document.getElementById('ua_'+it._key);const u=(userAns[it._key]||[]).map(x=>x.txt).join(' ');if(u===it._ans){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.innerHTML+=`<div style="width:100%;font-size:13px;margin-top:4px">✅ အမှန်: ${it._ans}</div>`;}});}
-      else if(sec.type==="SHORTANSWER"){sec.items.forEach(it=>{total++;const el=document.getElementById('sa_'+it._key);const u=(userAns[it._key]||'').trim().toLowerCase();if(u===it._ans.toLowerCase()&&it._ans!==''){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.value=`${el.value} (${it._ans})`;}});}
+      if(sec.type==="CHOICE"){sec.items.forEach(it=>{total++;const u=(userAns[it._key]||'').trim(),ok=(u===it._ans&&it._ans!=='');const row=document.getElementById(`cg_${it._key}`)?.closest('.q-item');if(ok)score++;else if(row){row.classList.add('q-wrong');row.insertAdjacentHTML('afterbegin','<span style="font-weight:bold;margin-right:6px">⚠️</span>');}document.querySelectorAll(`[id^="cb_${it._key}_"]`).forEach(b=>{if(b.innerText.trim()===it._ans)b.classList.add('s-ok');else if(b.classList.contains('picked')){b.classList.add('s-bad');b.innerText='⚠️ '+b.innerText;}});});}
+      else if(sec.type==="WORDBANK"){sec.items.forEach(it=>{total++;const el=document.getElementById('wb_'+it._key);const row=el?.closest('.q-item');const u=(userAns[it._key]||'').trim();if(u===it._ans&&it._ans!==''){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.innerText=`⚠️ ${u||'?'} → ${it._ans}`;if(row){row.classList.add('q-wrong');row.insertAdjacentHTML('afterbegin','<span style="font-weight:bold;margin-right:6px">⚠️</span>');}}});}
+      else if(sec.type==="MATCHING"){total+=sec._mCount;const ps=smState[si]?.pairs||[];ps.forEach(([l,r])=>{const ok=(l===r);const ml=document.getElementById(`ml_${si}_${l}`),mr=document.getElementById(`mr_${si}_${r}`);if(ok){ml?.classList.add('s-ok');mr?.classList.add('s-ok');score++;}else{ml?.classList.add('s-bad');mr?.classList.add('s-bad');if(ml)ml.insertAdjacentHTML('afterbegin','⚠️ ');if(mr)mr.insertAdjacentHTML('afterbegin','⚠️ ');}});}
+      else if(sec.type==="UNJUMBLE"){sec.items.forEach(it=>{total++;const el=document.getElementById('ua_'+it._key);const row=el?.closest('.q-item');const u=(userAns[it._key]||[]).map(x=>x.txt).join(' ');if(u===it._ans){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.innerHTML+=`<div style="width:100%;font-size:14px;margin-top:4px;font-weight:bold">⚠️ မှားနေပါသည် (အမှန်: ${it._ans})</div>`;if(row)row.classList.add('q-wrong');}});}
+      else if(sec.type==="SHORTANSWER"){sec.items.forEach(it=>{total++;const el=document.getElementById('sa_'+it._key);const row=el?.closest('.q-item');const u=(userAns[it._key]||'').trim().toLowerCase();if(u===it._ans.toLowerCase()&&it._ans!==''){score++;el.classList.add('s-ok');}else{el.classList.add('s-bad');el.value=`⚠️ ${el.value} (${it._ans})`;if(row){row.classList.add('q-wrong');row.insertAdjacentHTML('afterbegin','<span style="font-weight:bold;margin-right:6px">⚠️</span>');}}});}
     });
     document.querySelectorAll('.exp-inline').forEach(e=>e.style.display='block');smState={};
   }else{
-    curWs.boxes.forEach((b,i)=>{const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');if(ok){score++;el.classList.add('ok');}else el.classList.add('bad');});
+    curWs.boxes.forEach((b,i)=>{const el=document.getElementById('ab_'+i);if(!el||b.type==='match')return;total++;const u=(userAns[i]||'').trim().toLowerCase(),a=(b.ans||'').trim().toLowerCase();const ok=(b.type==='tick')?(u===(a==='yes'?'yes':'no')):(u===a&&a!=='');if(ok){score++;el.classList.add('ok');}else{el.classList.add('bad');el.insertAdjacentHTML('afterbegin','⚠️');}});
     const matchBoxes=curWs.boxes.map((b,i)=>b.type==='match'?i:-1).filter(i=>i>=0);
     if(matchBoxes.length){total+=Math.floor(matchBoxes.length/2);matchPairs.forEach(([a,b])=>{const ok=curWs.boxes[a].ans.trim()===curWs.boxes[b].ans.trim()&&curWs.boxes[a].ans.trim()!=='';document.getElementById('ab_'+a)?.classList.add(ok?'ok':'bad');document.getElementById('ab_'+b)?.classList.add(ok?'ok':'bad');if(ok)score++;});}
     drawMatchLines();
